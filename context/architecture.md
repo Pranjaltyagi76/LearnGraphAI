@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** Phases 0–3 passed. Phase 4 implements the full content/UI release with explicit retained-slice support; final production verification passed. **Date:** 21 November 2026. See [full review](../curriculum/full-review.md) and [roadmap](phasewise_roadmap.md).
+**Status:** Phases 0–5 passed under the owner-approved engineering-reviewed synthetic P0 scope. Phase 6 adds portfolio documentation and a read-only measured evaluation page. **Date:** 22 November 2026. Human content validation remains deferred. See [full review](../curriculum/full-review.md) and [roadmap](phasewise_roadmap.md).
 
 ## 1. Architecture goals
 
@@ -23,20 +23,49 @@ Two Vercel projects do not multiply shared quotas. Phase 1 verified native FastA
 
 No microservices split, Redis, queue, graph database, hosted MLflow, AI gateway, LLM, or code-execution service is required. Add dependencies only for a concrete requirement and verified free capability.
 
-## 3. Planned module ownership
+### Actual data flow
+
+```mermaid
+flowchart LR
+  subgraph Visitor["Visitor browser · synthetic only"]
+    UI["Next.js learner UI"]
+    IDB["IndexedDB · pending / accepted events"]
+    Static["Recorded examples / measured audit"]
+    UI <-->|"local transactions"| IDB
+  end
+  subgraph API["Vercel Hobby · FastAPI"]
+    HTTP["Validation / admission"]
+    Engine["Replay → estimates → diagnosis → plan"]
+    HTTP --> Engine
+  end
+  subgraph DB["Supabase Free · private schema"]
+    Canonical["Immutable versioned packages"]
+    Quota["Atomic shared quota guard"]
+  end
+  UI -->|"bounded response history"| HTTP
+  HTTP -->|"restricted pooled TLS"| Quota
+  HTTP -->|"hash-verified read"| Canonical
+  Engine -->|"one versioned analysis bundle"| UI
+  Source["Authored curriculum / seeds / contracts"] -->|"owner-only publication"| Canonical
+  Audit["Local frozen evaluator / measured JSON"] -->|"build-time checked summary"| Static
+```
+
+No visitor answers are written to the server. The read-only pages need neither database readiness nor an analysis reservation. The website never runs evaluation or imports research dependencies. [Storage contract](browser_storage.md) defines pending/retry/reset and tab conflicts; [setup](setup.md) separates offline reproduction from the live database path.
+
+## 3. Actual module ownership
 
 ### Frontend
 
 | Area | Responsibility |
 | --- | --- |
-| `app/` | Routing, landing/demo pages, public methodology/evaluation views. |
-| `components/dashboard/` | Estimates, evidence counts, timeline, consistent analysis display. |
-| `components/graph/` | React Flow visualization and accessible list equivalent. |
-| `components/diagnosis/` | Evidence IDs, paths, alternatives, abstention, and plan reasons. |
-| `components/practice/` | Authored options, pending/feedback states, distinct reassessment. |
-| `lib/api/` | Versioned contract client, bounded retries, safe error mapping. |
-| `lib/sandbox/` | Local storage, revisions, event IDs, reset, cross-tab conflict handling. |
-| `public/examples/` | Explicitly prerecorded, versioned synthetic result artifacts. |
+| `app/` | Static routes, landing, learner entry, recorded examples, methodology and measured evaluation. |
+| `components/learning-workspace.tsx` | Profile/focus selection, pending/manual retry, practice, distinct reassessment and local export/reset. |
+| `components/learning-evidence.tsx` | Estimates, evidence IDs, paths, alternatives and abstention. |
+| `components/curriculum-overview.tsx` | Inline SVG graph and accessible list; no React Flow dependency. |
+| `components/evidence-timeline.tsx` | Provenance-filtered event inspection. |
+| `lib/api.ts`, `lib/protocol.ts` | API/error mapping, strict schemas, semantic normalization and digest verification. |
+| `lib/sandbox.ts` | IndexedDB transactions, revisions, pending snapshots, reset, tab conflict and session-only mode. |
+| `lib/generated/` | Frozen protocol/types, labeled prerecorded examples and measured evaluation summary. |
 
 The browser sends responses, not authoritative scores. It must not recompute an independent competing diagnosis implementation. Components consume one analysis bundle, so stale partial data cannot leak between views.
 
@@ -44,18 +73,17 @@ The browser sends responses, not authoritative scores. It must not recompute an 
 
 | Area | Responsibility |
 | --- | --- |
-| `app/main.py` | FastAPI creation/lifecycle; verified deployment entrypoint. |
-| `app/api/v1/` | Request/response boundary, route composition, status codes. |
-| `app/contracts.py` | Implemented offline strict DTOs, normalization/hash helpers and storage-record validation; future handlers/services reuse them. |
-| `app/core/` | Configuration, safe errors, time budgets, quota orchestration. |
-| `app/db/` | Canonical repositories, small pooled connections, narrow quota operation. |
-| `app/services/grading/` | Grade catalog options; derive authoritative metadata. |
-| `app/services/replay/` | Normalize/deduplicate/order events, calculate digest, derive eligible evidence. |
-| `app/services/estimates/` | Baseline counts, smoothing, evidence states. |
-| `app/services/graph/` | DAG validation, bounded ancestor lookup, shortest paths/topological order. |
-| `app/services/diagnosis/` | Evidence gates, target/upstream scoring, alternatives/abstention. |
-| `app/services/recommendation/` | Assessment/remediation selection, hard constraints, ranking/exhaustion. |
-| `app/services/explanation/` | Template wording from validated evidence only. |
+| `app/main.py` | FastAPI lifecycle, public versioned routes, admission, safe errors and one analysis response. |
+| `app/contracts.py`, `app/validation.py` | Strict DTOs, normalization/hash helpers and output invariants. |
+| `app/config.py`, `app/telemetry.py` | Runtime settings and bounded safe timing/logging. |
+| `app/database.py`, `app/published.py` | Pooled canonical loading, hash-verified packages and shared quota operation. |
+| `app/release.py` | Validated immutable authored release and compatible identity. |
+| `app/analysis.py` | Pure orchestration with explicit admission time. |
+| `app/replay.py` | Catalog grading, ordered deduplication, evidence eligibility, smoothed estimates and states. |
+| `app/graph.py` | DAG checks, ancestor paths and topological ordering. |
+| `app/diagnosis.py` | Evidence-gated ranking, alternatives and abstention. |
+| `app/recommendation.py` | Hard constraints, readiness, ranked activities and exhaustion. |
+| `app/explanation.py` | Templates derived from validated evidence. |
 
 These directories are intended responsibilities, not a mandate for dozens of empty packages. Start with small cohesive modules and extract boundaries when implementation warrants it.
 
@@ -63,9 +91,10 @@ These directories are intended responsibilities, not a mandate for dozens of emp
 
 - `curriculum/`: authored immutable concepts, edges, activities/options, and revision metadata.
 - `data/synthetic/`: compact canonical seeds only; no personal records.
-- `research/`: notebooks and separately locked offline dependencies.
+- `research/`: reserved optional research area, not an implemented hosted training pipeline.
 - `evaluation/`: independent scenarios, split manifests, measured small result artifacts.
-- `scripts/`: content/graph validation, repeatable seeding, generation, and evaluation entrypoints.
+- `backend/scripts/`: content/graph validation, owner publication, generation, evaluation, and operational entrypoints; excluded from the deployed API package.
+- `frontend/scripts/generate-evaluation.mjs`: hash-checks the measured test artifact and emits only its public summary; CI checks the copy without measuring again.
 
 ## 4. Dependency rules
 
