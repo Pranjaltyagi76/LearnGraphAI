@@ -1,0 +1,160 @@
+{
+  "observed_at": "2026-11-22T06:06:46.402107+00:00",
+  "scope": "Phase 6 portfolio presentation plus one complete read-only measured evaluation view; owner-approved synthetic engineering P0 remains unchanged; human content validation deferred",
+  "runtime_source_commit": "3801878772b9e0e0173e4764f04eadb98c8fe136",
+  "source_ci": {
+    "id": 44991713877,
+    "url": "https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877",
+    "backend": "success",
+    "frontend": "success"
+  },
+  "web": {
+    "id": "dpl_FpTVaKghnp23kW72xuftj5FvHSRQ",
+    "project": "prj_xN0EgVf3CJdn1TyTEbjZehtJK9Wf",
+    "state": "READY",
+    "url": "https://learngraph-ai-web.vercel.app",
+    "source_commit": "3801878772b9e0e0173e4764f04eadb98c8fe136",
+    "build_machine": "basic plan-default; 2 cores, 8192 MB"
+  },
+  "api": {
+    "id": "dpl_Ej3GCtPc4Z1BFnJcEh6qjK5PEjct",
+    "state": "READY",
+    "source_commit": "0c56e86ba7ad63d43a8b8ed8b36abdf9601a7808",
+    "changed": false
+  },
+  "database_or_provider_secrets_changed": false,
+  "provider_service_state_changed": false,
+  "free_scope": {
+    "vercel_cli_version": "66.6.0",
+    "team": "team_mRdCuSvoFHIrkEm4K3UAPs7P",
+    "plan_observed": "hobby",
+    "same_two_projects": true,
+    "supabase": "Same existing project; Free last independently observed in Phase 5 on 21 November; no plan or service-state mutation in Phase 6",
+    "payments_or_paid_features_enabled": false,
+    "new_service_or_storage_or_keepalive": false,
+    "remaining_monthly_allowance": "not measured"
+  },
+  "checks": {
+    "local_frontend_lint_typecheck_build": "pass",
+    "local_browser_tests_passed": 36,
+    "source_backend_frontend_ci": "pass",
+    "full_audit_exact_reproduction": "pass",
+    "retained_audit_exact_reproduction": "pass",
+    "generated_evaluation_hash_check": "pass",
+    "public_scans": 8,
+    "public_scan_violations": 0,
+    "read_only_analysis_requests": 0,
+    "capture_analysis_statuses": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "real_practice_distinct_reassessment_refresh": "pass",
+    "no_browser_exceptions": true,
+    "mobile_document_overflow": false,
+    "actual_private_value_scan": {
+      "files_checked": 234,
+      "matches": 0,
+      "passed": true
+    },
+    "all_repository_markdown_links": {
+      "documents": 28,
+      "missing": 0
+    },
+    "video_full_decode": "pass",
+    "browser_video_playback": {
+      "status": "pass",
+      "duration_seconds": 173.68,
+      "seek_and_play_seconds": 143
+    }
+  },
+  "video": {
+    "file": "phase6_walkthrough.mp4",
+    "sha256": "1dcd997c4dc67c62477dfda57364aa9e8c75d976a06338b14f937af2c2727786",
+    "bytes": 1666218,
+    "duration_seconds": 173.68,
+    "codec": "h264",
+    "width": 1364,
+    "height": 1020,
+    "audio": false,
+    "captions": "burned-in descriptive text in a lower band plus separate VTT; Chromium viewport capture with even-dimension encoding"
+  },
+  "video_visual_review": {
+    "accepted": true,
+    "inspected_seconds": [
+      105,
+      143
+    ],
+    "captions": "explicit ASS resolution; readable lower band does not cover source viewport",
+    "preview_frame_seconds": 105,
+    "preview_frame": "phase6_preview.jpg",
+    "silent": true,
+    "nominal_capture_action_seconds": 164.08272820000002,
+    "encoded_duration_includes_recorder_overhead": true
+  },
+  "initial_attempts": [
+    {
+      "file": "phase6_public_initial.json",
+      "result": "failed landing contrast; fixed and regressed at both viewports"
+    },
+    {
+      "file": "phase6_capture_initial.json",
+      "result": "technical assertions passed but visual review rejected oversized captions; old media retained locally, not published as the walkthrough"
+    }
+  ],
+  "artifacts": {
+    "phase6_capture.json": {
+      "bytes": 16811,
+      "sha256": "cf25029706bf4aeee9a79de3a8890f62589161a33ed7766976fabca4961a031d"
+    },
+    "phase6_public.json": {
+      "bytes": 1635,
+      "sha256": "8695a98eff562300ad18522701b9b5ed6f94b755f6595c3a6967c5d859f857d7"
+    },
+    "phase6_walkthrough.mp4": {
+      "bytes": 1666218,
+      "sha256": "1dcd997c4dc67c62477dfda57364aa9e8c75d976a06338b14f937af2c2727786"
+    },
+    "phase6_walkthrough.vtt": {
+      "bytes": 1725,
+      "sha256": "1c94bd2d7a8457536772495eb5739982fd3d5dd9afc9a7d6310e48d235499b78"
+    },
+    "phase6_preview.jpg": {
+      "bytes": 82656,
+      "sha256": "0eb4dfd248078f937d5f17106145719f94bf9f4d9fb0767e11fbc034052de6da"
+    },
+    "phase6_landing.png": {
+      "bytes": 116697,
+      "sha256": "830e73e1e4c5cbe40c77ea92cce4bd854b8ee02aae080981a3c05e78a477d4d9"
+    },
+    "phase6_evidence.png": {
+      "bytes": 362075,
+      "sha256": "e198306f59badafe465b66a738730ab3eb851a52de674d870bcca31c9d54dc75"
+    },
+    "phase6_dashboard.png": {
+      "bytes": 364467,
+      "sha256": "2768b79af838c0a6bc74e15f19dc59a878114b3c5501076185f5ef9f576f6ea2"
+    },
+    "phase6_evaluation.png": {
+      "bytes": 148432,
+      "sha256": "301d69337cc62760d9cdee442f661102518a28c450b2902b5a88d51c10f80d46"
+    },
+    "phase6_mobile.png": {
+      "bytes": 134101,
+      "sha256": "965c854dd073a04cfc184d7028a78945ff07a93d41a165fa08ab97440bd1ed2e"
+    },
+    "phase6_secret_scan.json": {
+      "bytes": 327,
+      "sha256": "1fe281f990dd23c5450858d945b080e4c77524e80d62b6d2a6d622019a54cd49"
+    }
+  },
+  "limitations": [
+    "Synthetic demonstration answers deliberately selected from authored catalog; not a student evaluation or learning experiment",
+    "Automated accessibility scans and selected keyboard checks are bounded evidence, not full conformance",
+    "Read-only API failure fixture is browser-local abort, not another provider outage drill",
+    "Unfavorable Phase 5 prediction losses preserved; no new experiment or tuning",
+    "Accounts, CSV import, real mentors, feedback collection and optional research remain deferred",
+    "Documentation/media delivery commits do not alter deployed application runtime"
+  ]
+}

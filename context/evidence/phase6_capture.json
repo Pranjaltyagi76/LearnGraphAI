@@ -1,0 +1,506 @@
+{
+  "observed_at": "2026-11-22T06:02:18.100Z",
+  "source_commit": "3801878772b9e0e0173e4764f04eadb98c8fe136",
+  "script_sha256": "736b6313041227624d78a3b39cb4145e81b07c560656c1416a251d86704b4c37",
+  "frontend": "https://learngraph-ai-web.vercel.app",
+  "api": "https://learngraph-ai-api.vercel.app",
+  "method": "Fresh desktop-sized Chromium recording of public UI; four explicit analysis submissions, no mocks or UI overlays; silent video with descriptive subtitle track.",
+  "synthetic_only": true,
+  "chapters": [
+    {
+      "start_seconds": 0.00010390000000006694,
+      "end_seconds": 10.0144953,
+      "caption": "LearnGraph AI: an explainable synthetic learning demo. No account or LLM is required."
+    },
+    {
+      "start_seconds": 10.0145169,
+      "end_seconds": 25.015376899999996,
+      "caption": "Mira's sandbox starts from immutable synthetic history. Analyze explicitly; progress belongs to this browser."
+    },
+    {
+      "start_seconds": 25.0154154,
+      "end_seconds": 40.0281291,
+      "caption": "The twelve-concept prerequisite graph has an equivalent list. A supported hypothesis links to actual response evidence."
+    },
+    {
+      "start_seconds": 40.0281727,
+      "end_seconds": 58.0431308,
+      "caption": "Fresh practice 1: the server grades a distinct question. Repeating one would not add another observation."
+    },
+    {
+      "start_seconds": 58.043165800000004,
+      "end_seconds": 76.0487507,
+      "caption": "Fresh practice 2: the server grades a distinct question. Repeating one would not add another observation."
+    },
+    {
+      "start_seconds": 76.0487757,
+      "end_seconds": 94.05079020000001,
+      "caption": "A different same-skill reassessment follows practice. This selected demonstration answer is not evidence of student learning."
+    },
+    {
+      "start_seconds": 94.050815,
+      "end_seconds": 110.0525745,
+      "caption": "Three fresh correct responses produce 3/6 eligible correct, 0.5 smoothed correctness: still developing. The question pool is exhausted."
+    },
+    {
+      "start_seconds": 110.0527293,
+      "end_seconds": 122.0591217,
+      "caption": "Refresh restores accepted local history. A saved result requires explicit live recheck before more work."
+    },
+    {
+      "start_seconds": 122.059135,
+      "end_seconds": 136.06711820000004,
+      "caption": "Recorded examples remain read only and API-independent. Leena illustrates early and unassessed evidence, not a weakness invented from missing data."
+    },
+    {
+      "start_seconds": 136.0671416,
+      "end_seconds": 154.07202690000003,
+      "caption": "The frozen public audit reports worse concept prediction losses than the global baseline. Synthetic assumptions do not establish learning gains or general accuracy."
+    },
+    {
+      "start_seconds": 154.07205990000003,
+      "end_seconds": 164.0792106,
+      "caption": "The demo uses free hosting within quotas. Human content validation, accounts, imports and real mentors remain deferred. Source and reproduction instructions are public."
+    }
+  ],
+  "requests": [
+    {
+      "status": 200,
+      "accepted_visitor_events": 0,
+      "history_digest": "61c19aa56d5b2defb03925ba2c401b536879752f176a7f58dc05dcec2070cc36",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "status": 200,
+      "accepted_visitor_events": 1,
+      "history_digest": "5add22e93ff7f032ac22bc583d07c093301ad0106338391a22d5b04da717a17a",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "status": 200,
+      "accepted_visitor_events": 2,
+      "history_digest": "50333d6a9e5f755e6da248064dbf2a96cf4a660d06b78c7dd2162ae19d69c51f",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "status": 200,
+      "accepted_visitor_events": 3,
+      "history_digest": "0a9217f0c7ba107ef6c612e1ff9b9602806ad3f36136e02d9e509f65b6e79c56",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "phase6_landing.png",
+      "sha256": "830e73e1e4c5cbe40c77ea92cce4bd854b8ee02aae080981a3c05e78a477d4d9",
+      "url": "https://learngraph-ai-web.vercel.app/",
+      "width": 1365
+    },
+    {
+      "file": "phase6_evidence.png",
+      "sha256": "e198306f59badafe465b66a738730ab3eb851a52de674d870bcca31c9d54dc75",
+      "url": "https://learngraph-ai-web.vercel.app/learn?profile=demo_base_cases",
+      "width": 1365
+    },
+    {
+      "file": "phase6_dashboard.png",
+      "sha256": "2768b79af838c0a6bc74e15f19dc59a878114b3c5501076185f5ef9f576f6ea2",
+      "url": "https://learngraph-ai-web.vercel.app/learn?profile=demo_base_cases",
+      "width": 1365
+    },
+    {
+      "file": "phase6_evaluation.png",
+      "sha256": "301d69337cc62760d9cdee442f661102518a28c450b2902b5a88d51c10f80d46",
+      "url": "https://learngraph-ai-web.vercel.app/evaluation",
+      "width": 1365
+    },
+    {
+      "file": "phase6_mobile.png",
+      "sha256": "965c854dd073a04cfc184d7028a78945ff07a93d41a165fa08ab97440bd1ed2e",
+      "url": "https://learngraph-ai-web.vercel.app/evaluation",
+      "width": 390
+    }
+  ],
+  "checks": {
+    "honest_distinct_reassessment": true,
+    "refresh_recovery": true,
+    "no_browser_errors": true,
+    "mobile_no_document_overflow": true,
+    "video_two_to_three_minutes": true
+  },
+  "browser_errors": [],
+  "before": {
+    "estimates": [
+      {
+        "concept_id": "base_cases",
+        "eligible_count": 3,
+        "successes": 0,
+        "total_attempts": 3,
+        "distinct_questions": 3,
+        "estimate": 0.285714,
+        "evidence_state": "supported_estimate",
+        "performance_state": "weak",
+        "recent_failures": 3,
+        "last_evidence_at": "2026-11-20T08:06:00.000Z",
+        "evidence_event_ids": [
+          "ab6f36cb-fb1e-52ec-a4dd-9f5505ff9041",
+          "9c374e0c-3d01-5b17-8d3c-d3aa27840ff1",
+          "9c7eaaba-7fd0-5e42-8d70-6e4d5cee5cef"
+        ]
+      },
+      {
+        "concept_id": "call_stack",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "dp_base_cases",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "function_calls",
+        "eligible_count": 3,
+        "successes": 3,
+        "total_attempts": 3,
+        "distinct_questions": 3,
+        "estimate": 0.714286,
+        "evidence_state": "supported_estimate",
+        "performance_state": "ready",
+        "recent_failures": 0,
+        "last_evidence_at": "2026-11-20T08:03:00.000Z",
+        "evidence_event_ids": [
+          "2ca7456d-56ed-51f5-b009-d7583d7657c8",
+          "22a5d542-f692-5434-ae32-2ee2f7f5217f",
+          "ceed60a5-4eff-5420-9f1a-8fcbe70b869b"
+        ]
+      },
+      {
+        "concept_id": "memoization",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "overlapping_subproblems",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "recurrence_relations",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "recursive_progress",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "recursive_tracing",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "state_definition",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "state_transitions",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "tabulation",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      }
+    ],
+    "plan_status": "ready",
+    "diagnosis_status": "supported_gap",
+    "versions": {
+      "release_id": "learngraph-full-v1",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+      "seed_id": "demo_base_cases_full_seed",
+      "seed_version": 1,
+      "graph_version": "graph-v1",
+      "catalog_version": "catalog-full-v1",
+      "model_version": "baseline-v1"
+    }
+  },
+  "after": {
+    "estimates": [
+      {
+        "concept_id": "base_cases",
+        "eligible_count": 6,
+        "successes": 3,
+        "total_attempts": 6,
+        "distinct_questions": 6,
+        "estimate": 0.5,
+        "evidence_state": "supported_estimate",
+        "performance_state": "developing",
+        "recent_failures": 0,
+        "last_evidence_at": "2026-11-22T06:03:49.619Z",
+        "evidence_event_ids": [
+          "ab6f36cb-fb1e-52ec-a4dd-9f5505ff9041",
+          "9c374e0c-3d01-5b17-8d3c-d3aa27840ff1",
+          "9c7eaaba-7fd0-5e42-8d70-6e4d5cee5cef",
+          "44bfe786-12d4-420e-b31f-7e72cf4a0062",
+          "5d5ae276-1b14-4fbf-9b4f-81fa8bab9ecd",
+          "92e376a3-0954-4802-a771-022518f7bb9e"
+        ]
+      },
+      {
+        "concept_id": "call_stack",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "dp_base_cases",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "function_calls",
+        "eligible_count": 3,
+        "successes": 3,
+        "total_attempts": 3,
+        "distinct_questions": 3,
+        "estimate": 0.714286,
+        "evidence_state": "supported_estimate",
+        "performance_state": "ready",
+        "recent_failures": 0,
+        "last_evidence_at": "2026-11-20T08:03:00.000Z",
+        "evidence_event_ids": [
+          "2ca7456d-56ed-51f5-b009-d7583d7657c8",
+          "22a5d542-f692-5434-ae32-2ee2f7f5217f",
+          "ceed60a5-4eff-5420-9f1a-8fcbe70b869b"
+        ]
+      },
+      {
+        "concept_id": "memoization",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "overlapping_subproblems",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "recurrence_relations",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "recursive_progress",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "recursive_tracing",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "state_definition",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "state_transitions",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      },
+      {
+        "concept_id": "tabulation",
+        "eligible_count": 0,
+        "successes": 0,
+        "total_attempts": 0,
+        "distinct_questions": 0,
+        "estimate": null,
+        "evidence_state": "not_assessed",
+        "performance_state": "unknown",
+        "recent_failures": 0,
+        "last_evidence_at": null,
+        "evidence_event_ids": []
+      }
+    ],
+    "plan_status": "catalog_exhausted",
+    "diagnosis_status": "ambiguous",
+    "versions": {
+      "release_id": "learngraph-full-v1",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+      "seed_id": "demo_base_cases_full_seed",
+      "seed_version": 1,
+      "graph_version": "graph-v1",
+      "catalog_version": "catalog-full-v1",
+      "model_version": "baseline-v1"
+    }
+  },
+  "recorded_seconds": 164.08272820000002,
+  "video": {
+    "file": "phase6_walkthrough.mp4",
+    "sha256": "1dcd997c4dc67c62477dfda57364aa9e8c75d976a06338b14f937af2c2727786",
+    "bytes": 1666218,
+    "duration_seconds": 173.68,
+    "codec": "h264",
+    "width": 1364,
+    "height": 1020,
+    "audio": false,
+    "captions": "burned-in descriptive text in a lower band plus separate VTT; Chromium viewport capture with even-dimension encoding"
+  },
+  "status": "pass"
+}

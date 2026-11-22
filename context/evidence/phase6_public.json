@@ -1,0 +1,68 @@
+{
+  "observed_at": "2026-11-22T06:02:05.395Z",
+  "frontend": "https://learngraph-ai-web.vercel.app",
+  "source_commit": "3801878772b9e0e0173e4764f04eadb98c8fe136",
+  "script_sha256": "5a70894f3a8994e2d2216b6e9ae3d98bfbeadd5abd8d48452643cc706475a7cd",
+  "method": "Public production pages in fresh Chromium contexts; API abort for read-only views is a local browser failure fixture, not a provider outage.",
+  "scans": [
+    {
+      "route": "/",
+      "width": 1365,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/evaluation",
+      "width": 1365,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/methodology",
+      "width": 1365,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/examples/demo_sparse",
+      "width": 1365,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/",
+      "width": 360,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/evaluation",
+      "width": 360,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/methodology",
+      "width": 360,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    },
+    {
+      "route": "/examples/demo_sparse",
+      "width": 360,
+      "status": 200,
+      "violations": [],
+      "document_overflow": false
+    }
+  ],
+  "read_only_api_requests": [],
+  "browser_errors": [],
+  "status": "pass"
+}
