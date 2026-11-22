@@ -186,8 +186,8 @@ nav {
   color: #617465;
 }
 .path-caption {
-  font-size: 10px;
-  color: #7b857c;
+  font-size: 11px;
+  color: var(--muted);
   margin-top: 12px;
   line-height: 1.6;
 }
@@ -244,9 +244,9 @@ nav {
 }
 .profile-tag {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.5px;
-  color: #74816c;
+  color: var(--muted);
   border: 1px solid #e2e7dc;
   border-radius: 4px;
   padding: 4px 7px;
@@ -256,7 +256,7 @@ nav {
   align-items: center;
   gap: 6px;
   background: #f4f4ed;
-  color: #6e725d;
+  color: var(--muted);
   border: 1px solid #e8e9dd;
   border-radius: 5px;
   font-size: 10px;
@@ -267,15 +267,15 @@ nav {
   color: #306246;
 }
 .concept-label {
-  font-size: 9px;
-  color: #657d68;
+  font-size: 11px;
+  color: var(--muted);
   letter-spacing: 1.1px;
   font-weight: 600;
   margin: 24px 0 9px;
 }
 .concept-label span {
   padding: 0 6px;
-  color: #a8b19d;
+  color: var(--muted);
 }
 .question-prompt {
   font-weight: 500;
@@ -358,9 +358,9 @@ fieldset {
   text-underline-offset: 4px;
 }
 .preview-note {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.65;
-  color: #7e887d;
+  color: var(--muted);
   text-align: center;
   margin: 15px 0 0;
 }
@@ -410,9 +410,9 @@ fieldset {
   margin-top: 34px;
 }
 .step-number {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.2px;
-  color: #71846b;
+  color: var(--muted);
 }
 .approach-grid h3 {
   font-size: 15px;
@@ -452,7 +452,7 @@ footer {
   align-items: center;
   border-top: 1px solid var(--line);
   padding: 24px 0 30px;
-  color: #71806f;
+  color: var(--muted);
   font-size: 10px;
 }
 footer span span {

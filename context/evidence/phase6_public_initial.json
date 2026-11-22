@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-11-22T05:54:57.498Z",
+  "frontend": "https://learngraph-ai-web.vercel.app",
+  "source_commit": "8c6972a0ac818f61292ea065155326cf0a5bce92",
+  "script_sha256": "5a70894f3a8994e2d2216b6e9ae3d98bfbeadd5abd8d48452643cc706475a7cd",
+  "method": "Public production pages in fresh Chromium contexts; API abort for read-only views is a local browser failure fixture, not a provider outage.",
+  "scans": [
+    {
+      "route": "/",
+      "width": 1365,
+      "status": 200,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            [
+              ".path-caption"
+            ],
+            [
+              ".profile-tag"
+            ],
+            [
+              ".connection-label"
+            ],
+            [
+              ".concept-label"
+            ],
+            [
+              ".preview-note"
+            ],
+            [
+              "article:nth-child(1) > .step-number"
+            ],
+            [
+              "article:nth-child(2) > .step-number"
+            ],
+            [
+              "article:nth-child(3) > .step-number"
+            ],
+            [
+              "footer > span"
+            ],
+            [
+              "footer > a"
+            ]
+          ]
+        }
+      ],
+      "document_overflow": false
+    }
+  ],
+  "read_only_api_requests": [],
+  "browser_errors": [],
+  "status": "fail",
+  "error": "expect(received).toEqual(expected) // deep equality\n\n- Expected  -  1\n+ Received  + 37\n\n- Array []\n+ Array [\n+   Object {\n+     \"id\": \"color-contrast\",\n+     \"nodes\": Array [\n+       Array [\n+         \".path-caption\",\n+       ],\n+       Array [\n+         \".profile-tag\",\n+       ],\n+       Array [\n+         \".connection-label\",\n+       ],\n+       Array [\n+         \".concept-label\",\n+       ],\n+       Array [\n+         \".preview-note\",\n+       ],\n+       Array [\n+         \"article:nth-child(1) > .step-number\",\n+       ],\n+       Array [\n+         \"article:nth-child(2) > .step-number\",\n+       ],\n+       Array [\n+         \"article:nth-child(3) > .step-number\",\n+       ],\n+       Array [\n+         \"footer > span\",\n+       ],\n+       Array [\n+         \"footer > a\",\n+       ],\n+     ],\n+   },\n+ ]"
+}

@@ -6,6 +6,19 @@ import axe from "axe-core";
 const measured = JSON.parse(readFileSync(resolve(process.cwd(), "../evaluation/results/phase5-full-v1/test.json"), "utf8"));
 
 for (const width of [1365, 360]) {
+  test(`portfolio landing captions remain readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.addScriptTag({ content: axe.source });
+    const violations = await page.evaluate(async () => (await (window as unknown as { axe: typeof axe }).axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "best-practice"] } })).violations);
+    expect(violations).toEqual([]);
+    if (width === 1365) {
+      await page.getByRole("link", { name: "Measured results", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "What held up. What didn’t." })).toBeVisible();
+    }
+  });
+
   test(`recorded audit stays available without API at ${width}px`, async ({ page }) => {
     let calls = 0;
     await page.route("**/api/v1/**", (route) => { calls++; return route.abort("failed"); });
