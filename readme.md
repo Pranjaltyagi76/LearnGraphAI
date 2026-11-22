@@ -2,6 +2,8 @@
 
 **Find the concept behind the mistake.**
 
+**Live deployed app:** [https://learngraph-ai-web.vercel.app](https://learngraph-ai-web.vercel.app)
+
 An explainable learning-diagnostics portfolio demo: answer a question, inspect observed correctness and prerequisite evidence, practice, then reassess with a different question. Next.js + FastAPI + PostgreSQL; deterministic analysis, no LLM or paid API.
 
 [Live learning loop](https://learngraph-ai-web.vercel.app/learn) · [Recorded examples](https://learngraph-ai-web.vercel.app/examples) · [Measured audit](https://learngraph-ai-web.vercel.app/evaluation) · [Methodology](https://learngraph-ai-web.vercel.app/methodology) · [Captioned walkthrough](context/walkthrough.md)
