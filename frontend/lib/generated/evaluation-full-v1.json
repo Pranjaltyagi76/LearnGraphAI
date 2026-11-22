@@ -1,0 +1,126 @@
+{
+  "artifact": "evaluation/results/phase5-full-v1/test.json",
+  "artifact_sha256": "d6922d7ac0c07d7dc7213fa506f4fc03911670e0f6381a81d721a2aee28c5fcb",
+  "manifest": "evaluation/results/phase5-full-v1/manifest.json",
+  "manifest_sha256": "c537e5716fd0c83f99c06451bd4568d1680f106663e513e3558a6e4a1baad434",
+  "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+  "training_fit": {
+    "eligible_events": 48,
+    "probability_denominator": 26,
+    "probability_numerator": 19,
+    "successes": 36
+  },
+  "summary": {
+    "catalog_version": "catalog-full-v1",
+    "contract_version": 1,
+    "diagnosis": [
+      {
+        "all_cases": 24,
+        "baseline": "lowest_estimate",
+        "coverage": 0.6666666666666666,
+        "false_diagnosis_rate": 0,
+        "labeled_gap_cases": 16,
+        "missing_evidence_cases": 3,
+        "mrr": 1,
+        "no_gap_cases": 3,
+        "no_trigger_cases": 2,
+        "precision_at_1": 1,
+        "precision_at_3": 1,
+        "recall_at_1": 0.9583333333333334,
+        "recall_at_3": 1
+      },
+      {
+        "all_cases": 24,
+        "baseline": "prerequisite_aware",
+        "coverage": 0.6666666666666666,
+        "false_diagnosis_rate": 0,
+        "labeled_gap_cases": 16,
+        "missing_evidence_cases": 3,
+        "mrr": 1,
+        "no_gap_cases": 3,
+        "no_trigger_cases": 2,
+        "precision_at_1": 1,
+        "precision_at_3": 1,
+        "recall_at_1": 0.9583333333333334,
+        "recall_at_3": 1
+      }
+    ],
+    "evaluation_version": "full-evaluation-v1",
+    "graph_version": "graph-v1",
+    "limitations": [
+      "Public at freeze; existing baseline implementation already known. No blind/generalization claim or output-guided tuning.",
+      "Same full product items/families across disjoint learner groups; no item or family holdout claim.",
+      "Authored scenario assumptions before this audit's first run. No diagnosis output used as a label. Not independent educator or causal truth. Training labels are unused.",
+      "Synthetic assumption checks, not student validation, causality or learning gains.",
+      "Small authored sample; no calibrated mastery or uncertainty interval claim."
+    ],
+    "measured_at": "2026-11-21T14:28:59.557Z",
+    "model_version": "baseline-v1",
+    "prediction": [
+      {
+        "baseline": "global_rate",
+        "brier": 0.1194094512934247,
+        "eligible_predictions": 659,
+        "excluded_events": 6,
+        "log_loss": 0.4151771819467648,
+        "negative_outcomes": 67,
+        "positive_outcomes": 592,
+        "pr_auc": 0.8983308042488619,
+        "roc_auc": 0.5
+      },
+      {
+        "baseline": "concept_smoothed",
+        "brier": 0.17566983413946707,
+        "eligible_predictions": 659,
+        "excluded_events": 6,
+        "log_loss": 0.5404541670659814,
+        "negative_outcomes": 67,
+        "positive_outcomes": 592,
+        "pr_auc": 0.9847529615006207,
+        "roc_auc": 0.926242940701896
+      }
+    ],
+    "recommendation": [
+      {
+        "baseline": "random_eligible",
+        "cases": 24,
+        "catalog_validity": 1,
+        "emitted_items": 85,
+        "exhaustion_cases": 1,
+        "exhaustion_honesty": 1,
+        "prerequisite_checks": 24,
+        "prerequisite_validity": 1,
+        "reassessment_distinctness": 1,
+        "reassessment_items": 18
+      },
+      {
+        "baseline": "lowest_estimate",
+        "cases": 24,
+        "catalog_validity": 1,
+        "emitted_items": 85,
+        "exhaustion_cases": 1,
+        "exhaustion_honesty": 1,
+        "prerequisite_checks": 24,
+        "prerequisite_validity": 1,
+        "reassessment_distinctness": 1,
+        "reassessment_items": 18
+      },
+      {
+        "baseline": "prerequisite_aware",
+        "cases": 24,
+        "catalog_validity": 1,
+        "emitted_items": 85,
+        "exhaustion_cases": 1,
+        "exhaustion_honesty": 1,
+        "prerequisite_checks": 24,
+        "prerequisite_validity": 1,
+        "reassessment_distinctness": 1,
+        "reassessment_items": 18
+      }
+    ],
+    "scenario_version": "full-scenarios-v1",
+    "source_commit": "4b1ffe3d688f5aa5edaacfb8b7cd5fc179141292",
+    "split_manifest_hash": "8173fd9f522bb6cc4e3edfde71c64a9923424bb82131ab815f2df3edce576597",
+    "synthetic_only": true
+  }
+}

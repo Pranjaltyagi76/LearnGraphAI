@@ -72,6 +72,7 @@ jobs:
           enable-cache: false
       - run: uv sync --project ../backend --frozen --group dev --python 3.12
       - run: node ../contracts/check-hashes.mjs
+      - run: node scripts/generate-evaluation.mjs --check
       - run: npm ci --no-fund --no-audit
       - run: npm run lint
       - run: npm run typecheck

@@ -21,6 +21,7 @@ export default function HomePage() {
           <Link href="/methodology">
             Methodology <span aria-hidden="true">↗</span>
           </Link>
+          <Link href="/evaluation">Measured results</Link>
           <a className="source-link" href={repository}>
             View source <span aria-hidden="true">↗</span>
           </a>

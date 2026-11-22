@@ -1,0 +1,31 @@
+import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import axe from "axe-core";
+
+const measured = JSON.parse(readFileSync(resolve(process.cwd(), "../evaluation/results/phase5-full-v1/test.json"), "utf8"));
+
+for (const width of [1365, 360]) {
+  test(`recorded audit stays available without API at ${width}px`, async ({ page }) => {
+    let calls = 0;
+    await page.route("**/api/v1/**", (route) => { calls++; return route.abort("failed"); });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/evaluation");
+    await expect(page.getByRole("heading", { name: "What held up. What didn’t." })).toBeVisible();
+    await expect(page.getByText("Per-concept smoothing performed worse on log loss and Brier.", { exact: true })).toBeVisible();
+    for (const row of measured.summary.prediction) {
+      const actual = page.getByRole("row", { name: new RegExp(row.baseline === "global_rate" ? "Global rate" : "Per-concept smoothing") });
+      for (const key of ["log_loss", "brier", "roc_auc", "pr_auc"]) await expect(actual).toContainText(row[key].toFixed(6));
+    }
+    await page.getByText("Artifact provenance & reproduction", { exact: true }).click();
+    await expect(page.getByText(measured.summary.source_commit, { exact: false })).toBeVisible();
+    await expect(page.locator("form, input[type=radio]")).toHaveCount(0);
+    const scroll = page.getByRole("region", { name: "Prediction results table" });
+    await scroll.focus(); await expect(scroll).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.addScriptTag({ content: axe.source });
+    const violations = await page.evaluate(async () => (await (window as unknown as { axe: typeof axe }).axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } })).violations);
+    expect(violations).toEqual([]);
+    expect(calls).toBe(0);
+  });
+}

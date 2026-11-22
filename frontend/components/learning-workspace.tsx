@@ -224,7 +224,7 @@ export function LearningWorkspace() {
     <a className="skip-link" href="#learner-content">Skip to learner content</a>
     <header className="learn-header"><Link href="/" className="brand">LearnGraph <span className="brand-ai">AI</span></Link>
       <span className="state-pill">Synthetic learners · no account</span></header>
-    <nav className="learn-nav" aria-label="Learning navigation"><Link href="/learn">Live demo</Link><Link href="/examples">Recorded examples</Link><Link href="/methodology">Methodology & limits</Link></nav>
+    <nav className="learn-nav" aria-label="Learning navigation"><Link href="/learn">Live demo</Link><Link href="/examples">Recorded examples</Link><Link href="/methodology">Methodology & limits</Link><Link href="/evaluation">Measured results</Link></nav>
     <div className="learn-intro"><p className="eyebrow">FOLLOW THE EVIDENCE</p><h1>A clearer next step.</h1>
       <p>Explore a learner, inspect a hypothesis, and try fresh practice. Progress stays in this browser.</p></div>
     {notice && <div className="learn-notice" role="alert">{notice}{retryBlocked && <p>Retry available after {new Date(retryAt).toLocaleTimeString()}.</p>}</div>}
