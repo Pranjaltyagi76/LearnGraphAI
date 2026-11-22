@@ -1,6 +1,6 @@
 # System design
 
-**Status:** Full twelve-concept content and learner UI are implemented in Phase 4; final production verification passed. The immutable reviewed slice and legacy routes remain available. **Baseline:** [PROJECT.md](../PROJECT.md). **Requirements:** [requirement.md](../requirement.md).
+**Status:** Full twelve-concept content/UI and the owner-approved Phase 5 synthetic P0 engineering gate passed. Phase 6 adds portfolio presentation and an API-independent measured audit page. Human content validation remains deferred; the reviewed slice and legacy routes remain available. **Baseline:** [PROJECT.md](../PROJECT.md). **Requirements:** [requirement.md](../requirement.md).
 
 This document owns runtime behavior, data flow, consistency, and failure handling. Module layout and technology decisions belong in [architecture.md](architecture.md).
 
@@ -18,6 +18,7 @@ flowchart LR
     API --> E[Estimates, diagnosis, plan, templates]
     E --> UI
     UI --> EX[Bundled labeled examples]
+    UI --> AU[Recorded measured audit summary]
     R[Offline local evaluation] --> AR[Reviewed versioned result artifacts]
     AR --> EX
 ```

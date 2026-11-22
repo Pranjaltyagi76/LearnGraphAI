@@ -1,6 +1,6 @@
 # LearnGraph AI — Requirements
 
-**Revision:** 21 November 2026. **State:** Phase 5 engineering checks and owner-approved synthetic-demo acceptance verified. Educational validation and optional P1/P2 work remain separate.
+**Revision:** 22 November 2026. **State:** Phase 5 engineering checks and owner-approved synthetic-demo acceptance verified; Phase 6 portfolio presentation and read-only measured evaluation delivered. Human validation and remaining optional P1/P2 work remain separate.
 
 This file translates [PROJECT.md](PROJECT.md) into testable requirements. IDs are stable references for implementation, tests, and reviews. Requirements are planned, not evidence that features already exist. User instructions take precedence; changes must be reconciled across the specification and relevant context files.
 
@@ -104,3 +104,10 @@ The final production gate passes: [public proof](context/evidence/phase4_live_v2
 ### Owner-approved FR-03 release scope — 21 November 2026
 
 The owner explicitly selected: **“Accept engineering-reviewed synthetic-demo scope; defer human content validation.”** This supersedes the earlier human-review release prerequisite for this synthetic portfolio P0 only. It does not claim that AI review is human review, independent educator validation occurred, or the content is validated for students. Human content/educator validation remains deferred before any separately approved educational use. Other functional, privacy, correctness and ₹0 constraints remain in force.
+
+
+## Phase 6 presentation evidence — 22 November 2026
+
+The [portfolio guide](context/portfolio.md), [actual architecture](context/architecture.md), [setup](context/setup.md) and [captioned walkthrough](context/walkthrough.md) make the accepted P0 inspectable and reproducible. A read-only `/evaluation` view is generated from the frozen Phase 5 test artifact and its verified hash; CI checks the public copy. It publishes no new model claim or immutable database summary. FR-18/NFR-09 remain tied to measured files, with the unfavorable prediction losses visible.
+
+[Source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877), 36 local browser tests, and [actual public checks](context/evidence/phase6_public.json) cover the new view and landing contrast correction. Eight hosted page/viewport scans, focusable table scrolling and no document overflow are bounded NFR-12 evidence, not accessibility certification. The [release manifest](context/evidence/phase6_release.json) records the unchanged API, existing free project and actual recording. Accounts/import/real mentors and human educational validation are deferred; no requirement is waived by presentation polish.

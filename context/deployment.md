@@ -1,8 +1,8 @@
 # Free deployment and recovery
 
-**State:** Phase 5 operational engineering checks passed on the existing free topology; FR-03 engineering-review scope was explicitly accepted by the owner, with human validation deferred. **Date:** 21 November 2026. [Acceptance](release_acceptance.md), [recovery](recovery_runbook.md), [release evidence](evidence/phase5_release.json).
+**State:** Phase 5 operational checks passed under the owner-approved synthetic scope; Phase 6 publishes portfolio presentation and a read-only audit page on the same free frontend project. Human validation remains deferred. **Date:** 22 November 2026. [Acceptance](release_acceptance.md), [recovery](recovery_runbook.md), [Phase 5 evidence](evidence/phase5_release.json), [Phase 6 evidence](evidence/phase6_release.json).
 
-This runbook covers the retained Phase 1 baseline, Phase 3 rollout below and the future Phase 5 release gate. The user authorized Phase 1 implementation and confirmed Hobby/no paid billing. Observed hosting state is recorded below; a successful build does not prove database readiness. Tested local entrypoints are in the root README and backend migration README.
+This runbook preserves the historical Phase 1/3/5 evidence and records the current frontend-only release below. The owner confirmed Hobby/no paid billing. A successful build does not prove database readiness. Tested entrypoints are in [setup.md](setup.md) and the backend migration README.
 
 ## 1. Zero-cost policy
 
@@ -185,3 +185,22 @@ The tested runtime source is `0c56e86ba7ad63d43a8b8ed8b36abdf9601a7808`; [CI 449
 Supabase Free and active Vercel Hobby were independently checked (CLI exposes the plan omitted by the project connector). Database size is 11.4 MB; included current cold/hot/memory metrics are retained. Billing charges returned `costs_not_found`, so no remaining whole-account allowance or charge amount is inferred. Historical observability required a paid feature; the query was narrowed to the included recent window without upgrading. Same two projects, included subdomains, no paid plan/service/add-on/payment/keepalive/trial credit. Provider terms were rechecked from [Vercel Hobby](https://vercel.com/docs/plans/hobby), [rollback](https://vercel.com/docs/instant-rollback), [Supabase pricing](https://supabase.com/pricing) and [pause/resume](https://supabase.com/docs/guides/platform/free-project-pausing).
 
 The security advisor's one INFO (`rls_enabled_no_policy`) concerns the private quota table. This is intentional deny-by-default access: public roles have no schema usage, runtime has no direct table privileges, and only the hardened atomic guard can update counters. Do not add a permissive policy to silence it. [Advisor explanation](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy). No application security error or permissive public write was introduced. See the runbook for exact source restore and limits.
+
+
+## Phase 6 frontend-only release — 22 November 2026
+
+- **Verified source:** `3801878772b9e0e0173e4764f04eadb98c8fe136`, [green source CI 44991713877](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877). Local lint/typecheck/build and all 36 browser tests pass; the backend pipeline also passes with isolated PostgreSQL. No backend runtime, catalog, protocol or model policy changed.
+- **Current web:** `dpl_FpTVaKghnp23kW72xuftj5FvHSRQ`, READY on `learngraph-ai-web.vercel.app`; public `/evaluation` is an API-independent static route. The earlier Phase 6 candidate `dpl_CZZxzy3GEU7H5XfMS5igpDAwgGei` exposed inherited low-contrast landing text; the actual failed scan is retained and the corrected final candidate passes.
+- **Unchanged API:** `dpl_Ej3GCtPc4Z1BFnJcEh6qjK5PEjct`, source `0c56e86ba7ad63d43a8b8ed8b36abdf9601a7808`. The same three immutable SQL packages, activation pointers, production secrets and quota settings remain in use. No schema migration, publication or Supabase service-state change was needed.
+- **Free scope:** official CLI 66.6.0 independently confirmed team `team_mRdCuSvoFHIrkEm4K3UAPs7P` / `pranjal-tyagi-ai` on Hobby. Both deployments used the basic plan-default build machine; no paid resource, service, storage product, add-on, monitoring or payment was enabled. The Phase 5 Supabase Free observation remains dated evidence; no remaining monthly usage is fabricated.
+- **Actual proof:** [public static/failure-fixture verification](evidence/phase6_public.json), [real hosted capture](evidence/phase6_capture.json) and [release binding](evidence/phase6_release.json). The recording makes four explicit normal analysis submissions and demonstrates two fresh practices, distinct reassessment, honest 0.5/developing exhaustion and local refresh recovery. It is a synthetic product tour, not a student study. The read-only scan aborts API calls locally; it does not repeat the real provider outage drill from Phase 5.
+
+The existing project has `rootDirectory=frontend`. For the official CLI, run from the **repository root** with the explicit existing project/team:
+
+```powershell
+npx --yes vercel@66.6.0 project inspect learngraph-ai-web --non-interactive --scope pranjal-tyagi-ai
+npx --yes vercel@66.6.0 deploy --prod --dry --json --project prj_xN0EgVf3CJdn1TyTEbjZehtJK9Wf --scope pranjal-tyagi-ai
+npx --yes vercel@66.6.0 deploy --prod --yes --project prj_xN0EgVf3CJdn1TyTEbjZehtJK9Wf --scope pranjal-tyagi-ai
+```
+
+Review dry-run paths before upload; private environment files/dependency directories must remain excluded. The observed invocation from `frontend/` tried `frontend/frontend` and failed before upload; do not change the provider root to work around the wrong CLI directory. The connected tool was used for project/deployment inspection; the CLI uploaded the local source because this repository is not connected to automatic Vercel Git builds. Git push alone still does not deploy. The final documentation/media commits contain no application runtime change and do not need another deployment.

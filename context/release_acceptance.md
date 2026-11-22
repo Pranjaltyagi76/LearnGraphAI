@@ -47,3 +47,8 @@ Initial failures remain in [CI evidence](evidence/phase5_ci.json), the two faile
 Supabase returned one expected INFO for the private quota table's deliberately absent public policies; runtime/public direct table access is denied and only the hardened guard writes it. [Linter explanation](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy).
 
 Owner scope decision: **“Accept engineering-reviewed synthetic-demo scope; defer human content validation.”** This resolves the original FR-03 human-review release condition for the bounded synthetic portfolio release only. It does not waive privacy, correctness, quota or free-hosting gates and does not authorize real-student use.
+
+
+## Phase 6 presentation follow-up — 22 November 2026
+
+The P0 acceptance above remains the historical Phase 5 engineering gate with its explicit human-review deferral. [Phase 6 evidence](evidence/phase6_release.json) binds the frontend-only presentation release, 36 browser tests, green backend/frontend source CI, eight public page/viewport scans, API-independent audit data and real captioned walkthrough. Initial low-contrast text and oversized subtitle treatment are recorded and corrected. No backend, content, policy, visitor persistence, permissions or paid feature changed. Portfolio presentation adds no claim of independent content validation, complete accessibility conformance, general accuracy or learning benefit.

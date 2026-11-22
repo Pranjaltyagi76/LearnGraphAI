@@ -8,9 +8,9 @@ An explainable learning-diagnostics portfolio demo: answer a question, inspect o
 
 **Status, 22 November 2026:** P0 is accepted through Phase 5 under the owner-approved **engineering-reviewed synthetic-demo scope**. Phase 6 adds portfolio presentation and a read-only measured evaluation view. Human content validation is deferred. No student learning, calibrated mastery or causal diagnosis is claimed. [Acceptance](context/release_acceptance.md) identifies evidence and limits; [roadmap](context/phasewise_roadmap.md) records the Phase 6 exit gate.
 
-![Actual synthetic learner dashboard after distinct reassessment](context/evidence/phase6_dashboard.png)
+![Actual recording frame after distinct synthetic reassessment](context/evidence/phase6_preview.jpg)
 
-Actual hosted browser capture; see the [capture manifest and transcript](context/walkthrough.md). This is synthetic demonstration history, not a student result.
+Actual frame from the **2:54 captioned hosted walkthrough**; see the [recording and transcript](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release.
 
 ## Try it in two minutes
 
@@ -94,7 +94,7 @@ Open `http://127.0.0.1:3000/examples` or `/evaluation`. Preserve existing enviro
 
 Recurring service budget: **₹0 / $0**. The existing Vercel Hobby/Supabase Free setup uses no payment setup, paid AI, purchased domain, auto-top-up, expiring-credit dependency or keepalive. These are dated observations, not unlimited usage or permanent provider promises. Application quotas do not guarantee provider allowances cannot be exhausted.
 
-Live analysis can stop on quota/dependency failure or inactivity pause. Keep pending work and retry manually after recovery; use clearly labeled recorded examples and the audit meanwhile. [Deployment](context/deployment.md), [recovery](context/recovery_runbook.md) and [actual resource measurements](context/performance_review.md) explain the trade-offs. Git pushes currently do not automatically deploy; verified source is explicitly released from the matching service root.
+Live analysis can stop on quota/dependency failure or inactivity pause. Keep pending work and retry manually after recovery; use clearly labeled recorded examples and the audit meanwhile. [Deployment](context/deployment.md), [recovery](context/recovery_runbook.md) and [actual resource measurements](context/performance_review.md) explain the trade-offs. Git pushes currently do not automatically deploy; verified source is explicitly released to the matching project with its configured build root.
 
 ## Project documentation
 

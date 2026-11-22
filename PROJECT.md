@@ -12,7 +12,7 @@
 >
 > **Status:** The bounded P0 synthetic portfolio release is accepted through Phase 5 under the owner-approved engineering-review scope; human content validation is deferred. Full content/UI, deterministic analysis, actual failure/recovery, clean source restore, compatible rollback and measured public synthetic audits now have evidence in the [acceptance mapping](context/release_acceptance.md). Defaults remain unvalidated educational hypotheses; no real-student benefit, calibrated mastery, broad generalization or always-on free hosting is claimed.
 >
-> **Last revised:** 20 November 2026.
+> **Last revised:** 22 November 2026.
 
 This revision replaces the broader first-release curriculum, mandatory Render backend, paid fallback, shared editable demo profiles, and ambiguous model/evaluation rules. The roadmap now includes an early Vercel deployment check, an isolated anonymous demo, actual practice and reassessment in P0, and separate later research milestones.
 
@@ -726,7 +726,7 @@ This is a plan, not a claim that these files already exist. Create folders as th
 
 ## 18. Implementation roadmap
 
-Phases 0, 1, 2 and 3 have passed their bounded review, deployment, offline-analysis and live-loop gates; the [operational roadmap](context/phasewise_roadmap.md) records artifacts and checks. Phases 4–7 below remain planned. The [measured synthetic audit](evaluation/model_card.md) does not imply deployed diagnosis, browser persistence, a complete catalog or real-world quality.
+Phases 0–5 have passed the owner-approved engineering-reviewed synthetic P0 gates. Phase 6 presentation and a read-only measured evaluation slice are complete; optional remaining P1 features and Phase 7 research are deferred. The [operational roadmap](context/phasewise_roadmap.md) records actual checks. Synthetic audit metrics do not establish real-world quality, human content validation, mastery or learning gains.
 
 ### Phase 0 — Freeze the focused product and data contracts
 
@@ -805,14 +805,16 @@ Phases 0, 1, 2 and 3 have passed their bounded review, deployment, offline-analy
 
 ### Phase 6 — Portfolio presentation and optional P1 product work
 
-- [ ] Publish README, architecture diagram, setup/deployment instructions, screenshots, and a two-to-three-minute walkthrough.
-- [ ] Explain measured baseline results, synthetic-data limits, free-hosting trade-offs, and the absence of causal/learning-gain claims.
-- [ ] Add optional export, feedback, or read-only synthetic mentor/evaluation views one at a time.
-- [ ] Treat CSV import and accounts/server persistence as separately tested features with their full provenance/security requirements.
-- [ ] Before accounts, choose a complete verified free login flow, retention/deletion/export design, and durable ownership/idempotency model.
-- [ ] Before real mentor access, implement assignments, access checks, audit records, and cross-user denial tests.
+- [x] Publish README, actual architecture diagram, setup/deployment instructions, screenshots, and a captioned two-to-three-minute hosted walkthrough.
+- [x] Explain measured baseline results, synthetic-data limits, free-hosting trade-offs, and the absence of causal/learning-gain claims.
+- [x] Deliver one complete read-only measured evaluation view, generated from frozen artifact hashes and verified without the API. Existing local JSON export remains inspection-only.
+- [ ] **Deferred optional P1:** CSV import and accounts/server persistence are separately tested features with full provenance/security requirements.
+- [ ] **Deferred optional P1:** before accounts, choose a complete verified free login flow, retention/deletion/export design, and durable ownership/idempotency model.
+- [ ] **Deferred optional P1:** before real mentor access, implement assignments, access checks, audit records, and cross-user denial tests.
 
 **Exit condition:** The portfolio can be understood, used, and independently reproduced. Optional P1 features do not block or destabilize the completed P0 release.
+
+[Phase 6 portfolio guide](context/portfolio.md), [walkthrough](context/walkthrough.md), [setup](context/setup.md) and [actual release evidence](context/evidence/phase6_release.json) document this bounded completion. No account, import, real mentor or feedback collection service is exposed.
 
 ### Phase 7 — Optional P2 research
 

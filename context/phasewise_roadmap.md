@@ -1,6 +1,6 @@
 # Phasewise roadmap
 
-**Updated:** 21 November 2026. **Current stage:** Phases 0–5 complete for the owner-approved synthetic portfolio P0; optional Phase 6 presentation is next. **Scope:** [requirement.md](../requirement.md); full phase rationale is in [PROJECT.md](../PROJECT.md), Section 18.
+**Updated:** 22 November 2026. **Current stage:** Phases 0–5 accepted for the owner-approved synthetic P0; Phase 6 presentation and its read-only evaluation slice complete. Optional remaining P1/P2 features are deferred. **Scope:** [requirement.md](../requirement.md); full phase rationale is in [PROJECT.md](../PROJECT.md), Section 18.
 
 This is the operational handoff/status document. Check an item only after its stated artifact or verification exists. Drafting this context does not create the application, validate a model, provision a service, or pass a release gate.
 
@@ -14,7 +14,8 @@ This is the operational handoff/status document. Check an item only after its st
 | Curriculum | Full-v1: 12 concepts/17 scoped edges, 72 questions/12 lessons and four expanded synthetic seeds. Three immutable published rows retain legacy routes and the separately supported reviewed slice. |
 | Services | Two Vercel Hobby projects and a Healthy Supabase Free Nano project. Migration/seed/runtime login configured; public readiness 200 and actual browser grading passed. |
 | Benchmarks/performance | Local checks and source CI pass. Hosted privilege/quota checks, eleven-request smoke, browser grading, artifact/memory and cold/hot provider metrics recorded. Measured public synthetic prediction/diagnosis/plan audit now exists; no real-world or learning-benefit claim. |
-| Next action | Optional Phase 6: portfolio walkthrough and presentation. Human/educator validation and any real-student/P1 work require separate scope; keep the ₹0 constraints. |
+| Portfolio | Phase 6 README, actual architecture, setup, captioned hosted walkthrough, screenshots and API-independent measured evaluation page; see completion evidence below. |
+| Next action | No outstanding P0/Phase 6 presentation task. Choose an optional P1 slice or Phase 7 research separately; human/educator validation remains deferred before educational use. Keep ₹0 constraints. |
 
 ## 2. Resolved content-budget decision — OPEN-01
 
@@ -133,13 +134,15 @@ Requirements: all P0 FR/NFR; PROJECT Section 19.
 
 ### Phase 6 — Portfolio and optional P1 features
 
-- [ ] Publish accurate screenshots, walkthrough, architecture, setup, and limitations.
-- [ ] Add export/feedback/read-only synthetic mentor or evaluation views in complete slices.
-- [ ] Treat CSV import as a provenance/privacy/schema feature, not unrestricted file ingestion.
-- [ ] Before accounts, implement verified free auth/recovery, ownership, deletion/export, and durable idempotency together.
-- [ ] Before real mentors, implement explicit assignments, audits, and cross-user denial tests.
+- [x] Publish accurate screenshots, captioned two-to-three-minute walkthrough, actual architecture, setup, and limitations.
+- [x] Deliver one complete optional presentation slice: a read-only measured evaluation page generated from hash-verified artifacts, with source links and offline/a11y checks. Existing local JSON export remains inspection-only; no import or new collection service.
+- [ ] **Deferred optional P1:** CSV import requires provenance/privacy/schema validation; no ingestion surface is exposed.
+- [ ] **Deferred optional P1:** accounts require verified free auth/recovery, ownership, deletion/export, and durable idempotency together.
+- [ ] **Deferred optional P1:** real mentors require explicit assignments, audits, and cross-user denial tests.
 
 **Gate:** P0 remains usable and reproducible; P1 is complete where exposed and does not weaken the ₹0/privacy boundaries.
+
+**Phase 6 scope:** Presentation plus the read-only evaluation view closes this gate. The three deferred optional features above are not implemented or silently included in the accepted release. [Portfolio guide](portfolio.md), [setup](setup.md), [walkthrough](walkthrough.md) and [actual release evidence](evidence/phase6_release.json) form the handoff.
 
 ### Phase 7 — Optional P2 research
 
@@ -236,3 +239,13 @@ Full-track audit inputs frozen before first measurement (12/12/24 groups), measu
 - **Measured resources:** [maximum-history core profile](evidence/phase5_compute_v2.json): 100 seed/200 visitor events, p95 24.42 ms over 100 measured samples after five warmups. [Public low-volume profile](evidence/phase5_public_profile.json): eight analyses/concurrency two, p95 440.65 ms; eight fresh desktop/mobile-viewport pages max 1.75/1.77 s usable controls. [Provider cold/hot groups](evidence/phase5_provider_final.json) retain two cold/fifty-eight hot invocations and observed peak 216 MB of 2048 MB. Reported pruned API artifact 12.15 MB; owner/evaluation/migration/data/test/env inputs excluded, runtime dependencies unchanged. Small samples are not capacity/SLO/cold-grading guarantees.
 - **Final live gate:** [two-browser proof](evidence/phase5_live.json), [desktop](evidence/phase5_live_desktop.png), [mobile](evidence/phase5_live_desktop_mobile.png), [SVG contrast/keyboard review](evidence/phase5_graph_accessibility.json). Entire real practice/reassessment, refresh/reset, isolation, full/retained projections, eight public accessibility scans and actual static fallback pass.
 - **Free boundary:** CLI independently confirmed active Hobby; Supabase Free/Healthy. Same two projects/subdomains, 11.4 MB database. No paid feature/service/payment/trial credit/keepalive. Historical observability query requiring payment was not pursued; included recent metrics used. Remaining whole-account monthly allowances unavailable, never fabricated. P0 is a finite synthetic engineering release; real educational validation and optional P1/P2 are deferred.
+
+
+### Phase 6 completion — 22 November 2026
+
+- **Presentation gate:** rewritten [README](../readme.md), actual module/data-flow [architecture](architecture.md), credential-free versus live [setup](setup.md), [portfolio guide](portfolio.md), screenshots and a real [captioned hosted walkthrough](walkthrough.md). Final MP4 is 173.68 seconds (2:54 rounded), 1,666,218 bytes; local encoding adds a lower caption band, without inventing UI behavior. Four real analysis responses returned 200, demonstrating two fresh practices, distinct reassessment, 3/6 correct / 0.5 developing with exhaustion and saved history after refresh. Frame inspections and full decoding passed.
+- **Complete exposed slice:** public `/evaluation` is static, read only and generated from the frozen full-track test summary after verifying its saved artifact hash. Source/manifests/reproduction commands and limits are inspectable; worse concept log loss/Brier remain prominent. The immutable SQL full-v1 package and its unpublished API evaluation endpoint are unchanged. Existing local JSON export is documented as inspection-only; no import or server backup is implied.
+- **Actual checks:** lint/typecheck/build, generated summary check, both exact audit reproductions, and all 36 local browser tests passed. [Source CI 44991713877](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) passed backend/frontend with real isolated PostgreSQL. [Eight public page/viewport scans](evidence/phase6_public.json) passed with zero reported violations, API calls or page exceptions; keyboard table focus and mobile document bounds passed. Actual ignored credential values/passwords matched against 234 source/media/build files with zero matches. Repository Markdown links and capture/script/artifact hashes passed. These checks are bounded, not assistive-technology certification or student validation.
+- **Review fixes retained:** the first hosted scan found low-contrast inherited landing labels. They were darkened/enlarged and desktop/mobile checks added. Initial video assertions passed, but visual review rejected oversized captions over the UI; explicit subtitle resolution fixed the caption band. [Failed scan](evidence/phase6_public_initial.json) and [initial capture review](evidence/phase6_capture_initial.json) remain; the earlier media stays locally ignored rather than being published as the final tour.
+- **Deployment:** runtime source `3801878772b9e0e0173e4764f04eadb98c8fe136`; web `dpl_FpTVaKghnp23kW72xuftj5FvHSRQ` READY on the existing public alias. API `dpl_Ej3GCtPc4Z1BFnJcEh6qjK5PEjct` and all canonical packages/settings/secrets remain unchanged. Official CLI independently confirmed Hobby and used the basic plan-default builder. No new provider, payment, paid feature, storage product, quota bypass or keepalive. [Release binding](evidence/phase6_release.json) distinguishes the application source, CI, media delivery and preserved failed attempts. No new latency/capacity claim was measured.
+- **Next:** Phase 6 presentation gate is closed. Optional CSV import, accounts, real mentor access, feedback collection, human educational validation and P2 research remain separately scoped; none is silently exposed. The strict ₹0 budget and owner-only Git identity remain in force.
