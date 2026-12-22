@@ -1,0 +1,361 @@
+{
+  "metrics": {
+    "bkt": {
+      "brier": 0.37706375400301484,
+      "eligible_predictions": 36,
+      "excluded_events": 0,
+      "log_loss": 0.9714225001905729,
+      "negative_outcomes": 24,
+      "positive_outcomes": 12,
+      "pr_auc": 0.3333333333333333,
+      "roc_auc": 0.0
+    },
+    "concept_smoothed": {
+      "brier": 0.28481481481481485,
+      "eligible_predictions": 36,
+      "excluded_events": 0,
+      "log_loss": 0.7675283643313486,
+      "negative_outcomes": 24,
+      "positive_outcomes": 12,
+      "pr_auc": 0.3333333333333333,
+      "roc_auc": 0.0
+    },
+    "global_rate": {
+      "brier": 0.38017751479289935,
+      "eligible_predictions": 36,
+      "excluded_events": 0,
+      "log_loss": 0.979343445595793,
+      "negative_outcomes": 24,
+      "positive_outcomes": 12,
+      "pr_auc": 0.3333333333333333,
+      "roc_auc": 0.5
+    }
+  },
+  "rows": [
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "base_cases",
+      "concept_smoothed": 0.5,
+      "event_id": "eaad3d4a-39d9-5055-a65f-639bf561e904",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "base_cases",
+      "concept_smoothed": 0.4,
+      "event_id": "c5b1a998-d1b0-576a-ae1e-b0a311bf198b",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "base_cases",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "c5ed6a1a-be2a-5a32-89ee-d4131a79c021",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "call_stack",
+      "concept_smoothed": 0.5,
+      "event_id": "c42e98f1-1adc-5866-a335-f26da1bb6802",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "call_stack",
+      "concept_smoothed": 0.4,
+      "event_id": "d5760690-7842-544e-8b59-50df8fccfa01",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "call_stack",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "27282a60-e89c-59ff-8592-8c1e6e807192",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "dp_base_cases",
+      "concept_smoothed": 0.5,
+      "event_id": "9ada8e4a-3bf6-50d6-b83d-612dc54935a4",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "dp_base_cases",
+      "concept_smoothed": 0.4,
+      "event_id": "3bf8ea9f-fe30-5cff-9866-15a48e6a8de5",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "dp_base_cases",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "d793593f-4f24-535c-9d6f-0aaaf91a76a4",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "function_calls",
+      "concept_smoothed": 0.5,
+      "event_id": "8125e26e-17f3-5a9c-8843-3d86e85039a1",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "function_calls",
+      "concept_smoothed": 0.4,
+      "event_id": "500a6777-d746-52be-a2b2-e4e3c10b1eab",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "function_calls",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "cf88609d-db15-52a2-a70b-afadd66ded1d",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "memoization",
+      "concept_smoothed": 0.5,
+      "event_id": "1c42c780-ea2b-5bfd-bd4d-15a27b1da430",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "memoization",
+      "concept_smoothed": 0.4,
+      "event_id": "00e8d0b1-f859-52b2-a10c-008f54b3db67",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "memoization",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "026f9519-390d-5bc2-8208-aac2faa4555d",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "overlapping_subproblems",
+      "concept_smoothed": 0.5,
+      "event_id": "61a88428-a604-5e82-921c-f767a3f9812f",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "overlapping_subproblems",
+      "concept_smoothed": 0.4,
+      "event_id": "bd0a1314-0e27-55cb-ba4d-990176b2a753",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "overlapping_subproblems",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "d989dd7a-f6dc-56af-a297-4d7ffcba0932",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "recurrence_relations",
+      "concept_smoothed": 0.5,
+      "event_id": "437c9e51-c72c-56bd-9198-b8695629ca6e",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "recurrence_relations",
+      "concept_smoothed": 0.4,
+      "event_id": "347187fc-6882-5e6f-a8fe-3a57550994d7",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "recurrence_relations",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "da0cc5cf-5270-5b2c-b331-070324ed0de4",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "recursive_progress",
+      "concept_smoothed": 0.5,
+      "event_id": "af1c997d-6cda-5363-94bc-8db4427bf97a",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "recursive_progress",
+      "concept_smoothed": 0.4,
+      "event_id": "468aaa8c-a98c-5cfb-ada9-068d7b8746f2",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "recursive_progress",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "f266d8f5-091a-5a97-8b51-ac6f47afe49c",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "recursive_tracing",
+      "concept_smoothed": 0.5,
+      "event_id": "eb7d6c6c-4ee2-55d1-8251-fd29c37d0a23",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "recursive_tracing",
+      "concept_smoothed": 0.4,
+      "event_id": "4e3cf1f6-4b47-53e7-b2cd-7c9b4abbe298",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "recursive_tracing",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "14cfe97a-48d6-569f-aa71-aa89ee40fc70",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "state_definition",
+      "concept_smoothed": 0.5,
+      "event_id": "98b9da8b-fe51-5410-9c33-4c279eedaccd",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "state_definition",
+      "concept_smoothed": 0.4,
+      "event_id": "a31601ff-cd7b-536b-8d3e-bc9888b34fde",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "state_definition",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "7750305e-36b2-5af4-9221-75f24208db0a",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "state_transitions",
+      "concept_smoothed": 0.5,
+      "event_id": "89ce95a4-fceb-5334-9668-e2499c97d8a9",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "state_transitions",
+      "concept_smoothed": 0.4,
+      "event_id": "fdf43137-d9a8-5c46-824e-3613225f6504",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "state_transitions",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "cc5cd961-808e-56f8-af71-806ceb5f8fc6",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    },
+    {
+      "bkt": 0.7274999999999999,
+      "concept_id": "tabulation",
+      "concept_smoothed": 0.5,
+      "event_id": "eea85bba-0dbb-54db-bbd9-7513460e5590",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 0
+    },
+    {
+      "bkt": 0.7211009174311925,
+      "concept_id": "tabulation",
+      "concept_smoothed": 0.4,
+      "event_id": "fd3e6f28-8256-5b81-947e-dbe4baef4d52",
+      "global_rate": 0.7307692307692307,
+      "outcome": 0,
+      "prior_eligible_on_concept": 1
+    },
+    {
+      "bkt": 0.7137335526315789,
+      "concept_id": "tabulation",
+      "concept_smoothed": 0.3333333333333333,
+      "event_id": "489db82e-a48c-5285-82cf-2cb13d11a24b",
+      "global_rate": 0.7307692307692307,
+      "outcome": 1,
+      "prior_eligible_on_concept": 2
+    }
+  ],
+  "split": "development"
+}
