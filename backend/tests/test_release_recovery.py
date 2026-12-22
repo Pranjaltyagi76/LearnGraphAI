@@ -6,7 +6,7 @@ import os
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-import httpx
+import httpx2 as httpx
 import psycopg
 import pytest
 from psycopg import sql
