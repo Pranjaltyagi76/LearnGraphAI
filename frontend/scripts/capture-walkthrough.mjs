@@ -6,7 +6,7 @@ import { chromium, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { resolve } from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 const web = "https://learngraph-ai-web.vercel.app";
 const api = "https://learngraph-ai-api.vercel.app";
@@ -150,8 +150,20 @@ try {
   expect(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await shot("class-mobile.png", mobile);
   report.checks.mobile_no_document_overflow = true;
+  // Chromium's video starts slightly after this script's clock. Measure the lag from an instant,
+  // network-free UI change (expanding the diagnosis evidence) and shift every caption by it.
+  const inspect = report.chapters.find((c) => c.caption.startsWith("Base cases"));
+  const from = Math.max(0, inspect.start_seconds - 4);
+  const probe = spawnSync("ffmpeg", ["-hide_banner", "-ss", from.toFixed(2), "-t", "5", "-i", video, "-vf", "select='gt(scene,0.2)',showinfo", "-an", "-f", "null", "-"], { encoding: "utf8" });
+  const first = probe.stderr.match(/pts_time:([0-9.]+)/);
+  if (!first) throw new Error("could not locate the evidence-expansion frame to align captions");
+  const offset = inspect.start_seconds - (from + Number(first[1]));
+  expect(offset).toBeGreaterThanOrEqual(0); expect(offset).toBeLessThan(4);
+  report.caption_offset_seconds = Number(offset.toFixed(2));
+  report.caption_alignment = "Captions are shifted earlier by the measured lag between the script clock and the first video frame that changes after the diagnosis evidence is expanded (scene score above 0.2).";
+  const cues = report.chapters.map((c) => ({ start: Math.max(0, c.start_seconds - offset), end: c.end_seconds - offset, caption: c.caption }));
   const stamp = (s, sep) => { const ms = Math.floor(s * 1000); return `${String(Math.floor(ms / 3600000)).padStart(2, "0")}:${String(Math.floor(ms / 60000) % 60).padStart(2, "0")}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}${sep}${String(ms % 1000).padStart(3, "0")}`; };
-  await writeFile(resolve(output, "walkthrough.vtt"), "WEBVTT\n\n" + report.chapters.map((c) => `${stamp(c.start_seconds, ".")} --> ${stamp(c.end_seconds, ".")}\n${c.caption}\n`).join("\n"));
+  await writeFile(resolve(output, "walkthrough.vtt"), "WEBVTT\n\n" + cues.map((c) => `${stamp(c.start, ".")} --> ${stamp(c.end, ".")}\n${c.caption}\n`).join("\n"));
   const wrap = (text) => {
     const lines = [""];
     for (const word of text.split(" ")) {
@@ -163,12 +175,12 @@ try {
   // Same caption treatment as the Phase 6 capture: a dedicated lower band, explicit ASS resolution.
   const assTime = (s) => stamp(s, ".").slice(1, -1);
   const ass = "[Script Info]\nScriptType: v4.00+\nPlayResX: 1364\nPlayResY: 1020\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,24,&H00FFFFFF,&H00FFFFFF,&H00172C2A,&H00172C2A,0,0,0,0,100,100,0,0,1,0,0,2,40,40,16,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n";
-  await writeFile(resolve(scratch, "captions.ass"), ass + report.chapters.map((c) => `Dialogue: 0,${assTime(c.start_seconds)},${assTime(c.end_seconds)},Default,,0,0,0,,${wrap(c.caption)}\n`).join(""));
+  await writeFile(resolve(scratch, "captions.ass"), ass + cues.map((c) => `Dialogue: 0,${assTime(c.start)},${assTime(c.end)},Default,,0,0,0,,${wrap(c.caption)}\n`).join(""));
   const mp4Path = resolve(output, "walkthrough.mp4");
   execFileSync("ffmpeg", ["-y", "-i", video, "-vf", "pad=ceil(iw/2)*2:1020:0:0:color=0x172c2a,ass=captions.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", mp4Path], { cwd: scratch, stdio: "pipe" });
   // README preview: an actual frame from the encoded video, near the end of the Arjun chapter.
   const arjun = report.chapters.find((c) => c.caption.startsWith("Arjun"));
-  const previewAt = (arjun.end_seconds - 1).toFixed(2);
+  const previewAt = (arjun.end_seconds - 1 - offset).toFixed(2);
   execFileSync("ffmpeg", ["-y", "-ss", previewAt, "-i", mp4Path, "-frames:v", "1", "-q:v", "4", resolve(output, "preview.jpg")], { stdio: "pipe" });
   report.preview = { file: "preview.jpg", frame_seconds: Number(previewAt), sha256: sha(await readFile(resolve(output, "preview.jpg"))) };
   const mp4 = await readFile(mp4Path);
