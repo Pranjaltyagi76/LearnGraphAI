@@ -30,8 +30,22 @@ export function LearningEvidence({ bundle, seed }: { bundle: AnalysisBundle; see
       <h2 id="diagnosis-title">{bundle.diagnosis.status === "supported_gap" ? "A supported hypothesis" : label(bundle.diagnosis.status)}</h2>
       {bundle.diagnosis.candidates.map((c) => <article className="gap-card" key={c.concept_id}>
         <strong>{label(c.concept_id)}</strong><span className="learn-muted">{label(c.relation)} gap</span>
-        <p>{c.path.map(label).join(" → ")}</p>
-        <details><summary>Inspect diagnosis evidence</summary><p>Ranking score: {c.score.toFixed(4)} · {label(c.reason)}. A ranking score is not a probability of cause.</p><ul>{c.evidence_event_ids.map((id) => <li className="event-id" key={id}><a href={`#event-${id}`}>{id}</a></li>)}</ul></details>
+        <p className="gap-path" aria-label={`Hypothesis path: ${c.path.map(label).join(", then ")}`}>{c.path.map((step, i) =>
+          <span key={step}>{i > 0 && <b aria-hidden="true"> → </b>}<span className={step === c.concept_id ? "path-step is-gap" : "path-step"}>{label(step)}</span></span>)}</p>
+        <p className="learn-muted">Highlighted in the graph view. {c.relation === "upstream"
+          ? `${label(c.concept_id)} is a prerequisite of ${label(bundle.focus_concept_id)} on this path and has a supported weakness of its own.`
+          : `The supported weakness is on ${label(c.concept_id)} itself, the concept in focus.`}</p>
+        <details><summary>Inspect diagnosis evidence</summary><p>Why this hypothesis: the eligible responses behind {label(c.concept_id)}&apos;s estimate.</p>
+          <ol className="why-evidence">{c.evidence_event_ids.map((id) => {
+            const graded = bundle.graded_events.find((g) => g.event_id === id);
+            const activity = seed.activities.find((a) => a.id === graded?.activity_id);
+            const prompt = activity?.kind === "question" ? activity.prompt : activity?.title ?? "";
+            return <li key={id}><span className={graded?.is_correct ? "why-mark correct" : "why-mark incorrect"}>{graded?.is_correct ? "Correct" : "Incorrect"}</span>
+              <span>{label(graded?.concept_id ?? "")} · {label(graded?.catalog_role ?? "")} · {graded?.provenance === "visitor_demo" ? "your response" : "synthetic seed"}</span>
+              <span className="why-prompt">{prompt.length > 110 ? `${prompt.slice(0, 107)}…` : prompt}</span>
+              <a href={`#event-${id}`}>View in timeline <span className="event-id">{id.slice(0, 8)}</span></a></li>;
+          })}</ol>
+          <p className="learn-muted">Ranking score: {c.score.toFixed(4)} · {label(c.reason)}. A ranking score is not a probability of cause.</p></details>
         <p className="learn-muted">Based on {c.evidence_event_ids.length} eligible responses. The prerequisite path is an instructional hypothesis, not a proven cause.</p>
       </article>)}
       {bundle.diagnosis.evidence_requests.map((r) => <p key={r.concept_id} className="evidence-request">
