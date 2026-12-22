@@ -1,7 +1,15 @@
 import { ConnectionPreview } from "@/components/connection-preview";
 import Link from "next/link";
+import examples from "@/lib/generated/examples-full-v1.json";
 
 const repository = "https://github.com/Pranjaltyagi76/LearnGraphAI";
+
+// Mira's recorded starting evidence, read from the same versioned example data as /examples.
+const mira = examples.examples.find((e) => e.seed.profile.id === "demo_base_cases")!.analysis;
+const start = (id: string) => {
+  const e = mira.estimates.find((x) => x.concept_id === id)!;
+  return `${e.successes}/${e.eligible_count}`;
+};
 
 export default function HomePage() {
   return (
@@ -42,9 +50,14 @@ export default function HomePage() {
               A wrong answer is a starting point. Trace the prerequisites,
               understand the evidence, and find a clearer next step.
             </p>
-            <Link className="primary-link" href="/learn">
-              Explore the learning loop <span aria-hidden="true">↗</span>
-            </Link>
+            <div className="hero-actions">
+              <Link className="primary-link" href="/learn?profile=demo_base_cases">
+                Try the 2-minute demo <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="secondary-link" href="/class">
+                See all four learners
+              </Link>
+            </div>
             <p className="hero-note">
               Synthetic learners. Explainable estimates. No account needed.
             </p>
@@ -64,6 +77,34 @@ export default function HomePage() {
             </p>
           </div>
           <ConnectionPreview />
+        </section>
+        <section className="demo-strip" aria-labelledby="demo-strip-title">
+          <div className="section-heading">
+            <p className="eyebrow">WHAT YOU WILL SEE · MIRA</p>
+            <h2 id="demo-strip-title">One learner, start to finish.</h2>
+          </div>
+          <ol className="demo-steps">
+            <li>
+              <span className="step-number">START</span>
+              <strong>Base cases {start("base_cases")} correct</strong>
+              <span>Function calls {start("function_calls")} correct, so the prerequisite looks secure.</span>
+            </li>
+            <li>
+              <span className="step-number">HYPOTHESIS</span>
+              <strong>Gap on base cases itself</strong>
+              <span>Supported by three eligible responses, each linked to the timeline.</span>
+            </li>
+            <li>
+              <span className="step-number">PRACTICE</span>
+              <strong>Two fresh questions</strong>
+              <span>Then a different reassessment on the same skill, never a repeat.</span>
+            </li>
+            <li>
+              <span className="step-number">HONEST RESULT</span>
+              <strong>3/6 correct · developing</strong>
+              <span>Even three correct answers do not claim mastery or proven learning.</span>
+            </li>
+          </ol>
         </section>
         <section
           id="how-it-works"

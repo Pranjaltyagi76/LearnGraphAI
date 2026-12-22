@@ -168,7 +168,7 @@ export function ConnectionPreview() {
     >
       <div className="preview-top">
         <span className="eyebrow">LEARNER PREVIEW</span>
-        <span className="phase-badge">Phase 1</span>
+        <span className="phase-badge">Grading check</span>
       </div>
       <div className="profile-row">
         <span className="avatar" aria-hidden="true">
@@ -290,8 +290,8 @@ export function ConnectionPreview() {
         {state === "loading" ? "Connecting…" : "Check live connection"}
       </button>
       <p className="preview-note">
-        Infrastructure preview: question delivery and grading only. Diagnosis,
-        saved progress, and reassessment arrive in later phases.
+        Connection check: question delivery and grading only. Diagnosis,
+        saved progress and reassessment are in the full live demo.
       </p>
     </section>
   );

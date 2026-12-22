@@ -712,3 +712,56 @@ footer span span {
   .metric-value { font-size: 34px; }
   .concept-evidence li { font-size: 11px; }
 }
+
+/* Interview polish — December 2026. Colours chosen for >= 4.5:1 text and >= 3:1 non-text contrast. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.secondary-link { display: inline-flex; align-items: center; margin-top: 16px; padding: 15px 18px; border: 1px solid #9fb2a2; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink); background: #fff; }
+.secondary-link:hover, .primary-link:hover { border-color: var(--accent); }
+.demo-strip { border-top: 1px solid var(--line); padding: 52px 0; }
+.demo-steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.demo-steps li { display: grid; gap: 9px; align-content: start; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 18px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.demo-steps li strong { font: 18px/1.3 Georgia, serif; color: var(--ink); font-variant-numeric: lining-nums; }
+.demo-steps li:last-child { border-color: #b79a68; background: #fffaf0; }
+@media (max-width: 900px) { .demo-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .demo-steps { grid-template-columns: 1fr; } }
+
+.demo-guide { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; font-size: 13px; }
+.demo-guide summary { cursor: pointer; font-weight: bold; color: var(--accent); }
+.demo-guide ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.demo-guide li { display: flex; gap: 9px; align-items: start; padding: 10px; border-radius: 8px; color: var(--muted); line-height: 1.5; }
+.demo-guide li > span:last-child { display: grid; gap: 4px; }
+.demo-guide li strong { color: var(--ink); font-size: 12px; }
+.demo-guide li small { font-size: 11px; }
+.demo-guide li.current { background: #edf3e8; outline: 2px solid var(--accent); }
+.guide-mark { flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: bold; border: 1px solid #8a9c8e; color: var(--ink); background: #fff; }
+.demo-guide li.done .guide-mark { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 1000px) { .demo-guide ol { grid-template-columns: 1fr; } }
+
+.learn-shell .export-plan { margin-top: 6px; width: 100%; }
+.gap-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 12px 0 6px; }
+.gap-path b { color: #6a5a3a; font-weight: normal; }
+.path-step { border: 1px solid #c9d6c5; background: #fff; border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+.path-step.is-gap { border-color: #8a4f0f; background: #fdf3e3; color: #5c330a; font-weight: bold; }
+.why-evidence { padding-left: 18px; margin: 10px 0; display: grid; gap: 10px; }
+.why-evidence li { display: grid; gap: 3px; line-height: 1.5; }
+.why-evidence a { color: var(--accent); text-decoration: underline; width: fit-content; }
+.why-prompt { color: #3d4c42; font-style: italic; }
+.why-mark { font-weight: bold; width: fit-content; }
+.why-mark.correct { color: #2f6046; }
+.why-mark.incorrect { color: #8a3415; }
+.graph-edge.on-path { stroke: #8a4f0f; stroke-width: 3; }
+.graph-node.on-path { fill: #fdf3e3; stroke: #8a4f0f; stroke-width: 3; }
+.path-note { display: inline-block; margin: 4px 0; padding: 3px 8px; border-radius: 6px; font-size: 11px; background: #fdf3e3; color: #5c330a; border: 1px solid #c79a62; }
+
+.attention-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.attention-list li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
+.class-table-scroll { background: #fff; }
+.class-table { min-width: 1100px; }
+.class-table th small, .class-table td small { display: block; font-size: 11px; color: #4d5d52; margin-top: 3px; font-weight: normal; }
+.class-table td span { font-weight: bold; }
+.class-table .cell-weak { background: #fbe9e2; color: #6e2a10; }
+.class-table .cell-developing { background: #fdf3e3; color: #5c330a; }
+.class-table .cell-early { background: #eef1f6; color: #2f3d55; }
+.class-table .cell-ready { background: #e5f0e3; color: #23472f; }
+.class-table .cell-unknown { color: #4d5d52; }
