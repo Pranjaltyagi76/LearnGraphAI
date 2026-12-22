@@ -6,23 +6,23 @@
 
 An explainable learning-diagnostics portfolio demo: answer a question, inspect observed correctness and prerequisite evidence, practice, then reassess with a different question. Next.js + FastAPI + PostgreSQL; deterministic analysis, no LLM or paid API.
 
-[Live learning loop](https://learngraph-ai-web.vercel.app/learn) · [Recorded examples](https://learngraph-ai-web.vercel.app/examples) · [Measured audit](https://learngraph-ai-web.vercel.app/evaluation) · [Methodology](https://learngraph-ai-web.vercel.app/methodology) · [Captioned walkthrough](context/walkthrough.md)
+[Live learning loop](https://learngraph-ai-web.vercel.app/learn) · [Class overview](https://learngraph-ai-web.vercel.app/class) · [Recorded examples](https://learngraph-ai-web.vercel.app/examples) · [Measured audit](https://learngraph-ai-web.vercel.app/evaluation) · [Methodology](https://learngraph-ai-web.vercel.app/methodology) · [Captioned walkthrough](context/walkthrough.md)
 
 **Status, 22 November 2026:** P0 is accepted through Phase 5 under the owner-approved **engineering-reviewed synthetic-demo scope**. Phase 6 adds portfolio presentation and a read-only measured evaluation view. Human content validation is deferred. No student learning, calibrated mastery or causal diagnosis is claimed. [Acceptance](context/release_acceptance.md) identifies evidence and limits; [roadmap](context/phasewise_roadmap.md) records the Phase 6 exit gate.
 
 ![Actual recording frame after distinct synthetic reassessment](context/evidence/phase6_preview.jpg)
 
-Actual frame from the **2:54 captioned hosted walkthrough**; see the [recording and transcript](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release.
+Actual frame from the **2:54 captioned hosted walkthrough**; see the [recording and transcript](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release; the December 2026 polish release adds six more (42 total).
 
 ## Try it in two minutes
 
-1. Open the live loop and select **Mira**, then **Analyze this learner**.
-2. Inspect her graph/list, eligible response counts and supported base-case hypothesis. Evidence IDs lead to the timeline.
+1. Click **Try the 2-minute demo** (Mira), then **Analyze this learner**. The guided checklist above the graph tracks each step from accepted evidence.
+2. Inspect her graph/list, eligible response counts and supported base-case hypothesis. **Inspect diagnosis evidence** lists the actual responses behind it, each linked to the timeline; upstream paths (try Arjun) are drawn on the graph.
 3. Complete two fresh practice questions, then the different same-skill reassessment. Wrong answers remain wrong; retries do not create observations.
 4. Compare seed/current counts. Even three fresh correct answers leave this example at **3/6 correct, 0.5 smoothed observed correctness, developing**, with the question pool exhausted. This does not prove learning.
-5. Refresh to recover local history; explicitly recheck before continuing. Export the local JSON for inspection or reset only this browser’s profile.
+5. Refresh to recover local history; explicitly recheck before continuing. **Download learning plan (.md)** for a readable summary, export the raw local JSON, or reset only this browser’s profile.
 
-Explore **Arjun** for an upstream gap, **Leena** for early/unknown evidence, and **Kabir** for ambiguity. The four profiles are product examples, not benchmark test learners.
+Explore **Arjun** for an upstream gap, **Leena** for early/unknown evidence, and **Kabir** for ambiguity. The read-only [class overview](https://learngraph-ai-web.vercel.app/class) compares all four on one concept map. The four profiles are product examples, not benchmark test learners.
 
 No registration or personal information is needed. Pending and accepted events stay in browser-local IndexedDB; the API receives bounded history for computation but does not store visitor answers. Different browsers/releases have separate sandboxes. Storage can be evicted; export is not a server backup, and JSON import is not implemented.
 
@@ -32,7 +32,7 @@ No registration or personal information is needed. Pending and accepted events s
 | --- | --- |
 | Curriculum | 12 recursion/introductory-DP concepts, 17 scoped prerequisite edges, 72 distinct questions and 12 lessons. |
 | Analysis | Catalog-owned grading, deterministic replay/deduplication, smoothed correctness, unknown/early/supported evidence, bounded diagnosis and constrained plans. |
-| Experience | Four profiles, SVG graph/list, evidence timeline, prerequisite locks, real practice and distinct reassessment, explicit exhaustion. |
+| Experience | Four profiles, SVG graph/list with highlighted hypothesis paths, readable diagnosis evidence, guided demo steps, evidence timeline, prerequisite locks, real practice and distinct reassessment, explicit exhaustion, Markdown plan export and a read-only synthetic class overview. |
 | Recovery | Pending snapshots, manual retry, refresh/reset, tab conflict checks, explicit session-only mode, API-independent examples. |
 | Hosting | Two Vercel Hobby projects and Supabase Free; included subdomains, no paid fallback or keepalive. |
 | Verification | Backend/isolated SQL/browser CI, bounded public checks, actual quota/outage recovery and compatible rollback. |
