@@ -98,6 +98,14 @@ Recurring service budget: **₹0 / $0**. The existing Vercel Hobby/Supabase Free
 
 Live analysis can stop on quota/dependency failure or inactivity pause. Keep pending work and retry manually after recovery; use clearly labeled recorded examples and the audit meanwhile. [Deployment](context/deployment.md), [recovery](context/recovery_runbook.md) and [actual resource measurements](context/performance_review.md) explain the trade-offs. Git pushes currently do not automatically deploy; verified source is explicitly released to the matching project with its configured build root.
 
+Before showing the demo, run the manual readiness check from `backend/` (standard library only, no credentials). It checks the public pages, `/health`, `/ready`, the release pointer and CORS, then sends one live analysis for Mira and confirms her recorded evidence. If the database is paused, it prints where to resume it; never schedule it as a keepalive.
+
+```powershell
+uv run --frozen python -m scripts.demo_check
+```
+
+After resuming Supabase, add `--wait-minutes 10` to poll `/ready` until the database answers.
+
 ## Project documentation
 
 | Document | Purpose |

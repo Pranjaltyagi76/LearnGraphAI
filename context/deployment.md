@@ -108,6 +108,8 @@ Canonical synthetic content is rebuildable from source. Manual operational backu
 
 Check provider usage/settings after a meaningful release or availability incident, rather than introducing a scheduled keepalive service. Confirm CPU/memory/egress/build usage, DB size/connections, quota expiry cleanup, logs/artifact retention, and no unexpected paid resources.
 
+**Before a demo or interview:** run `uv run --frozen python -m scripts.demo_check` from `backend/` by hand. It sends public GETs plus at most one analysis POST (one quota slot), never retries that POST, and only polls `/ready` when `--wait-minutes` is given (at most 30). Exit code 0 prints `READY FOR DEMO`. A paused database fails with the Supabase resume link; an unreachable API is reported separately. It is a manual check, not a keepalive: do not schedule it.
+
 Quota cleanup must run through a bounded supported path chosen in Phase 1 (for example, small opportunistic expired-bucket cleanup), not an assumed paid cron/worker. Guard every cleanup operation so it cannot become an unbounded request workload.
 
 ## 10. Deployment evidence record
@@ -217,3 +219,8 @@ Review dry-run paths before upload; private environment files/dependency directo
 - **Source:** `ef5aaa8` (clean tree), [CI run #28](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/50980367478) green. Adds `/class`, guided demo steps, Markdown plan export, hypothesis-path highlighting and landing changes; all static or browser-local, no new service or API call.
 - **Current web:** `dpl_NAEPmSaGkbTPXuPBcL1SMbu5wMtS`, READY on `learngraph-ai-web.vercel.app`, uploaded with official CLI 66.6.0 from the repository root after a dry run (253 files; both `.env.local` files excluded). Basic plan-default build machine. Previous web `dpl_FpTVaKghnp23kW72xuftj5FvHSRQ` is the rollback target. API `dpl_xZw5F85r11TCXn1j7jw4Yo75YRPb` unchanged.
 - **Verified:** `/`, `/class`, `/learn`, `/examples`, `/examples/demo_upstream`, `/evaluation`, `/methodology` return 200; production click-through from the landing demo button to a server-graded Mira analysis.
+
+## Pre-interview demo check — 22 December 2026
+
+- Added `backend/scripts/demo_check.py` (standard library only) and eight offline tests. Not pinned by either benchmark audit; no dependency or API change.
+- First production run: all ten checks passed (five web routes, `/health`, `/ready`, release `learngraph-full-v1` with CORS for the web origin, Mira seed with 84 activities, one live analysis returning base cases 0/3, function calls 3/3 and a supported gap). A deliberately unreachable API run exited 1 with "API unreachable" and did not blame the database.
