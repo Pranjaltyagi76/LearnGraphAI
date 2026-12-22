@@ -36,7 +36,7 @@ No registration or personal information is needed. Pending and accepted events s
 | Recovery | Pending snapshots, manual retry, refresh/reset, tab conflict checks, explicit session-only mode, API-independent examples. |
 | Hosting | Two Vercel Hobby projects and Supabase Free; included subdomains, no paid fallback or keepalive. |
 | Verification | Backend/isolated SQL/browser CI, bounded public checks, actual quota/outage recovery and compatible rollback. |
-| Deferred | Human content validation, real students, accounts, imports, real mentors, BKT/DKT/EdNet, hosted training and LLM wording. |
+| Deferred | Human content validation, real students, accounts, imports, real mentors, production BKT, DKT/EdNet, hosted training and LLM wording. An offline BKT comparison exists as research only. |
 
 ## Architecture
 
@@ -59,8 +59,9 @@ The [full-track report](evaluation/results/phase5-full-v1/report.md) uses **12 t
 | --- | ---: | ---: | ---: | ---: |
 | Global rate | 0.415177 | 0.119409 | 0.500000 | 0.898331 |
 | Per-concept smoothing | 0.540454 | 0.175670 | 0.926243 | 0.984753 |
+| Offline BKT (research, [protocol](evaluation/bkt_protocol.md)) | 0.399609 | 0.113362 | 0.928184 | 0.985068 |
 
-**Per-concept smoothing is worse on prediction losses despite better ranking.** Diagnosis methods tie on small constructed labels. Public inputs were frozen before measurement with the implementation already known; item families are reused across disjoint learner groups. These are assumption checks, not blind, educator-validated or real-world accuracy results. No policy was tuned to remove the unfavorable outcome. [Model card](evaluation/model_card.md) records interpretation and limits; the original two-concept audit remains separate.
+**Per-concept smoothing is worse on prediction losses despite better ranking.** An offline BKT model, with its protocol committed before fitting, beats both baselines on this test split, but [the result is fragile](evaluation/results/phase7-bkt-v1/report.md): fits that explain the tiny training split almost equally well give test log loss from 0.315 to 0.459, and BKT is worse than smoothing on development. The production estimator is unchanged. Diagnosis methods tie on small constructed labels. Public inputs were frozen before measurement with the implementation already known; item families are reused across disjoint learner groups. These are assumption checks, not blind, educator-validated or real-world accuracy results. No policy was tuned to remove the unfavorable outcome. [Model card](evaluation/model_card.md) records interpretation and limits; the original two-concept audit remains separate.
 
 ## Reproduce locally
 

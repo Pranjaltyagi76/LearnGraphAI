@@ -62,3 +62,14 @@ Both diagnosis policies tie: sixteen labeled-gap cases, Precision@1=1, Recall@3=
 A database connection-pool fix (`79d1a61`, no analysis-code change) required new source-hash-bound reproduction runs: [maintenance-2026-12-regression-v1](results/maintenance-2026-12-regression-v1/manifest.json) and [maintenance-2026-12-full-v1](results/maintenance-2026-12-full-v1/manifest.json). All measured outputs equal the archived Phase 4 regression and Phase 5 full-track runs apart from commit/timestamp provenance. No metric or interpretation above changes. See [benchmark](../context/benchmark.md).
 
 The dev-only httpx → httpx2 swap (`7bd245c`) changed the pinned lockfile, so [maintenance-2026-12-regression-v2](results/maintenance-2026-12-regression-v2/manifest.json) supersedes v1 for CI; outputs are unchanged.
+
+## Offline BKT comparison — 22 December 2026
+
+Research comparison only; the production estimator is unchanged. Offline BKT comparison, fixed in [bkt_protocol.md](bkt_protocol.md) and committed (`c6fdf78`) before fitting; measured once at clean commit `a30ed1e` into [phase7-bkt-v1](results/phase7-bkt-v1/report.md), reproduced byte for byte by `scripts.evaluate_bkt --check` in CI.
+
+- **Model:** shared four-parameter BKT, no forgetting, grid maximum likelihood on the 48 training responses only. Per-concept parameters were not fitted: each concept has one four-response training sequence, and all twelve are the same pattern (correct, incorrect, correct, correct).
+- **Fit:** L0 0.95, T 0.50, G 0.30, S 0.25 (training log-likelihood −27.260016). Three of the four values sit at the edge of the pre-set grid.
+- **Test, 659 predictions:** BKT log loss 0.399609, Brier 0.113362, ROC AUC 0.928184, average precision 0.985068. That beats both frozen baselines on all four metrics (global rate 0.415177 / 0.119409 / 0.500000 / 0.898331; per-concept smoothing 0.540454 / 0.175670 / 0.926243 / 0.984753), so by the pre-registered rule BKT is better on this test split.
+- **Not robust:** 397 grid points fit training within 1 nat of the best; across them test log loss ranges 0.315192–0.459473, Brier 0.079502–0.137927 and ROC AUC 0.717288–0.928184. The margin over the global rate on log loss (0.016) is far smaller than the spread caused by fits the training data cannot tell apart.
+- **Development, 36 predictions:** BKT log loss 0.971423 versus 0.767528 for per-concept smoothing and 0.979343 for the global rate; ROC AUC 0 for both BKT and smoothing. Every development sequence is incorrect, incorrect, correct, the reverse of the training pattern.
+- **Interpretation:** on this synthetic packet BKT's test win is real under the fixed protocol but fragile, and it does not justify replacing the deterministic estimator. A useful BKT comparison needs more varied training sequences than this packet provides. No claim about real learners, mastery or learning gains.
