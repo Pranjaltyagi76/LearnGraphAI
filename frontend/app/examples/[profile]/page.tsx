@@ -6,6 +6,7 @@ import type { AnalysisBundle, SeedResponse } from "@/lib/protocol";
 import { LearningEvidence, label } from "@/components/learning-evidence";
 import { CurriculumOverview } from "@/components/curriculum-overview";
 import { EvidenceTimeline } from "@/components/evidence-timeline";
+import { PlanExportButton } from "@/components/plan-export-button";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return data.examples.map((e) => ({ profile: e.seed.profile.id })); }
@@ -24,7 +25,7 @@ export default async function Example({ params }: { params: Promise<{ profile: s
     <details className="release-details"><summary>Recorded versions & hash</summary><p className="event-id">{seed.versions.release_id} · {seed.versions.catalog_version} · {seed.versions.graph_version} · {seed.versions.model_version} · {seed.versions.seed_id} v{seed.versions.seed_version}</p><p className="event-id">{seed.versions.release_hash}</p></details>
     <CurriculumOverview seed={seed} bundle={bundle} focus={bundle.focus_concept_id} />
     <div className="learning-grid"><div className="learning-main"><LearningEvidence bundle={bundle} seed={seed} /></div><aside className="learning-side">
-      <section className="learn-panel"><h2>Recorded plan</h2><p>{label(bundle.plan.status)}</p><ol>{bundle.plan.items.map((i) => <li key={i.activity_id}>{label(i.concept_id)} · {label(i.role)} · {label(i.readiness)} · {label(i.reason)}</li>)}</ol><p className="learn-muted">Displayed for inspection. This page cannot submit responses.</p></section>
+      <section className="learn-panel"><h2>Recorded plan</h2><p>{label(bundle.plan.status)}</p><ol>{bundle.plan.items.map((i) => <li key={i.activity_id}>{label(i.concept_id)} · {label(i.role)} · {label(i.readiness)} · {label(i.reason)}</li>)}</ol><p className="learn-muted">Displayed for inspection. This page cannot submit responses.</p><PlanExportButton seed={seed} bundle={bundle} source="recorded" /></section>
       <EvidenceTimeline bundle={bundle} seed={seed} events={[]} /></aside></div>
     <footer className="learn-footer"><Link href={`/learn?profile=${profile}`}>Open a separate live sandbox →</Link><Link href="/methodology">Read the limitations</Link></footer>
   </main>;

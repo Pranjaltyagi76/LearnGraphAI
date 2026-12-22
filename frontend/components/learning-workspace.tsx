@@ -9,6 +9,8 @@ import { SandboxError, SandboxStore } from "@/lib/sandbox";
 import { label, LearningEvidence } from "./learning-evidence";
 import { CurriculumOverview } from "./curriculum-overview";
 import { EvidenceTimeline } from "./evidence-timeline";
+import { DemoGuide } from "./demo-guide";
+import { PlanExportButton } from "./plan-export-button";
 
 const messages: Record<string, string> = {
   storage_unavailable: "Browser storage could not commit this change. No unstored response was sent. You can continue in this tab only.",
@@ -252,6 +254,7 @@ export function LearningWorkspace() {
         <div className="sandbox-status"><span>{record.persistence === "session" ? "Session-only · no refresh recovery" : "Browser-local · IndexedDB"}</span>
           <span>{record.acknowledged_events.length} accepted local events · revision {record.revision}</span>
           <span>{live ? "Live analysis · server-graded" : bundle ? "Saved analysis · recheck before continuing" : "Ready to analyze"}</span></div>
+        <DemoGuide seed={seed} record={record} bundle={bundle} />
         {record.pending ? <section className="pending-panel" aria-labelledby="pending-title"><h2 id="pending-title">Response pending — not accepted</h2>
           <p>{label(record.pending.event.activity_id)}. The exact saved submission will be retried, including its original focus and event ID.</p>
           <button className="learn-primary" disabled={busy || retryBlocked} onClick={() => void send(record)}>Retry pending response</button>
@@ -289,7 +292,8 @@ export function LearningWorkspace() {
               <strong>{label(i.role)}</strong><span>{label(i.concept_id)}</span><small>{i.readiness === "locked" ? "Locked" : "Available"} · {label(i.reason)}</small>
             </button>{i.blocked_by_concept_ids.length > 0 && <div className="learn-muted">Needs ready prerequisites: {i.blocked_by_concept_ids.map((id) => <button className="inline-focus" disabled={busy || !!record.pending} key={id} onClick={() => changeFocus(id)}>Assess {label(id)}</button>)}.</div>}
             {i.depends_on_activity_ids.length > 0 && <p className="learn-muted">Requires a fresh same-run practice response first.</p>}
-          </li>)}</ol><p className="learn-muted">Steps unlock only when observed evidence permits it. Recompute after every response.</p></section>
+          </li>)}</ol><p className="learn-muted">Steps unlock only when observed evidence permits it. Recompute after every response.</p>
+          <PlanExportButton seed={seed} bundle={bundle} source="live" /></section>
           <EvidenceTimeline bundle={bundle} seed={seed} events={record.acknowledged_events} />
         </aside></div>}
       </>}
