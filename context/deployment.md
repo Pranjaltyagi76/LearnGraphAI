@@ -204,3 +204,10 @@ npx --yes vercel@66.6.0 deploy --prod --yes --project prj_xN0EgVf3CJdn1TyTEbjZeh
 ```
 
 Review dry-run paths before upload; private environment files/dependency directories must remain excluded. The observed invocation from `frontend/` tried `frontend/frontend` and failed before upload; do not change the provider root to work around the wrong CLI directory. The connected tool was used for project/deployment inspection; the CLI uploaded the local source because this repository is not connected to automatic Vercel Git builds. Git push alone still does not deploy. The final documentation/media commits contain no application runtime change and do not need another deployment.
+
+## API connection-pool fix release — 22 December 2026
+
+- **Cause:** after a Supabase Free inactivity pause/resume, Vercel runtime logs showed the pool lending a server-closed connection (`discarding closed connection ... [BAD]`), so one analysis returned 503 in 2.66 ms before a fresh connection succeeded.
+- **Source:** `79d1a61` adds `check=AsyncConnectionPool.check_connection` (one empty-query round trip per checkout, same 3 s pool timeout); `8768577` adds the required maintenance audit reproductions. [CI run #25](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/50974969779) passed: 217 backend tests, 0 skipped, plus frontend.
+- **Current API:** `dpl_xZw5F85r11TCXn1j7jw4Yo75YRPb`, READY on `learngraph-ai-api.vercel.app`, uploaded from a clean tree at `8768577` with official CLI 66.6.0 from the repository root (`--project prj_K3hvjn2d1vKQDzJBTm7DJ14XC0iA --scope pranjal-tyagi-ai`) after a dry run confirmed both `.env.local` files were excluded. Basic plan-default build machine; no paid feature. Previous API `dpl_Ej3GCtPc4Z1BFnJcEh6qjK5PEjct` is the immediate rollback target.
+- **Verified:** `/health`, `/ready`, release pointer hash, web-origin CORS, unknown-route 404 and a browser Mira analysis (200, 53 ms). Web deployment, SQL packages, secrets and quota settings unchanged. The fix has not yet been exercised against another real pause.
