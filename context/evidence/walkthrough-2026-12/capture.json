@@ -1,0 +1,493 @@
+{
+  "observed_at": "2026-12-22T14:16:53.478Z",
+  "source_commit": "ab4087aad6f4edf25dd9dc328ab5ddfe6693fb24",
+  "source_dirty": false,
+  "script_sha256": "0da6f29e4d77ade08269232285169c2b4a556ce519ae92eb380ec5b20371a152",
+  "frontend": "https://learngraph-ai-web.vercel.app",
+  "api": "https://learngraph-ai-api.vercel.app",
+  "method": "Fresh desktop-sized Chromium recording of the public UI; five explicit analysis submissions (Mira initial, two practices, one distinct reassessment; Arjun initial), no mocks or UI overlays; silent video with descriptive captions.",
+  "synthetic_only": true,
+  "chapters": [
+    {
+      "start_seconds": 0.0001269999999999527,
+      "end_seconds": 10.0019147,
+      "caption": "LearnGraph AI finds the concept behind a mistake. Synthetic learners, no account and no LLM. Start with the 2-minute demo."
+    },
+    {
+      "start_seconds": 10.0019406,
+      "end_seconds": 24.001354499999998,
+      "caption": "Mira's history is synthetic and stays in this browser. One explicit, server-graded analysis; the guided checklist tracks each step."
+    },
+    {
+      "start_seconds": 24.0013711,
+      "end_seconds": 37.016921,
+      "caption": "Base cases 0/3 correct, function calls 3/3: a supported gap on base cases itself. Each supporting response links to the timeline."
+    },
+    {
+      "start_seconds": 37.01694139999999,
+      "end_seconds": 52.0233224,
+      "caption": "Fresh practice 1: a distinct question, graded on the server. Retrying one would not add another observation."
+    },
+    {
+      "start_seconds": 52.0233669,
+      "end_seconds": 67.0338588,
+      "caption": "Fresh practice 2: a distinct question, graded on the server. Retrying one would not add another observation."
+    },
+    {
+      "start_seconds": 67.0338751,
+      "end_seconds": 82.0333529,
+      "caption": "A different same-skill reassessment. This scripted correct answer demonstrates the interface, not student learning."
+    },
+    {
+      "start_seconds": 82.03338980000001,
+      "end_seconds": 95.047962,
+      "caption": "Result: 3/6 eligible correct, 0.5 smoothed correctness, still developing. The question pool is exhausted; no mastery is claimed."
+    },
+    {
+      "start_seconds": 95.0479828,
+      "end_seconds": 103.05156419999999,
+      "caption": "The current plan downloads as readable Markdown: evidence, hypothesis, next steps, limits and pinned versions."
+    },
+    {
+      "start_seconds": 103.0515767,
+      "end_seconds": 118.05256870000001,
+      "caption": "Arjun's weakness is upstream: the graph highlights the path from overlapping subproblems to memoization."
+    },
+    {
+      "start_seconds": 118.0526291,
+      "end_seconds": 131.0589552,
+      "caption": "A read-only class overview compares all four synthetic learners. No live request, accounts or student records."
+    },
+    {
+      "start_seconds": 131.0589752,
+      "end_seconds": 146.0598574,
+      "caption": "The frozen audit reports that per-concept smoothing loses to a global baseline on log loss and Brier. The result is published unchanged."
+    },
+    {
+      "start_seconds": 146.05987900000002,
+      "end_seconds": 154.06484210000002,
+      "caption": "Free hosting within quotas. Human content review, accounts and real mentors are deferred. Source and reproduction steps are public."
+    }
+  ],
+  "requests": [
+    {
+      "profile": "demo_base_cases",
+      "status": 200,
+      "accepted_visitor_events": 0,
+      "history_digest": "61c19aa56d5b2defb03925ba2c401b536879752f176a7f58dc05dcec2070cc36",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "profile": "demo_base_cases",
+      "status": 200,
+      "accepted_visitor_events": 1,
+      "history_digest": "04578c802772787323d316e553a47a6a4c50049436c16a82643430af2decc356",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "profile": "demo_base_cases",
+      "status": 200,
+      "accepted_visitor_events": 2,
+      "history_digest": "aaf758ab5b2bb15e78674e002c73a0a2cca0e02b3fb566caac9a4fcf8caa6db7",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "profile": "demo_base_cases",
+      "status": 200,
+      "accepted_visitor_events": 3,
+      "history_digest": "7d9c6c1fcfcd84e1e1c8ee0b612146ba0b11f1ffb6c5b8bf8b3d9326f9483195",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    },
+    {
+      "profile": "demo_upstream",
+      "status": 200,
+      "accepted_visitor_events": 0,
+      "history_digest": "8916c7d6688f7a219bf4ce99c2db1333a11262304bfd9e3b1d723e322f3d6a44",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "landing.png",
+      "sha256": "a010d6c5eada7d1471939f72bc798dfee92196a0324ac065824b80737f1d4051",
+      "url": "https://learngraph-ai-web.vercel.app/",
+      "width": 1365
+    },
+    {
+      "file": "guide.png",
+      "sha256": "070cacb4939c5dfd2990180aa4850e83f990f5033ce39982353a178ef108e809",
+      "url": "https://learngraph-ai-web.vercel.app/learn?profile=demo_base_cases",
+      "width": 1365
+    },
+    {
+      "file": "evidence.png",
+      "sha256": "a691629c2bd2be80e2bf069aaeef0e01d15e5e47eab9ebcbc64b8ba169d49122",
+      "url": "https://learngraph-ai-web.vercel.app/learn?profile=demo_base_cases",
+      "width": 1365
+    },
+    {
+      "file": "result.png",
+      "sha256": "e08b6fb034edbba52a19f6cd31860901987a757286d0227505a4b5127728baaa",
+      "url": "https://learngraph-ai-web.vercel.app/learn?profile=demo_base_cases",
+      "width": 1365
+    },
+    {
+      "file": "path.png",
+      "sha256": "adc5088519d86a7e12e5ea2950233b032cbe1e4742dd11842ef0cea8e239b4be",
+      "url": "https://learngraph-ai-web.vercel.app/learn?profile=demo_upstream",
+      "width": 1365
+    },
+    {
+      "file": "class.png",
+      "sha256": "6f83be3e8fb19f1e0905600682132919f9599a9925318a89f9458663e1c6164d",
+      "url": "https://learngraph-ai-web.vercel.app/class",
+      "width": 1365
+    },
+    {
+      "file": "class-mobile.png",
+      "sha256": "9397d44b52bc5847b407e6d1ee759279a606bc045b2f7b3267e50d93c38ffb19",
+      "url": "https://learngraph-ai-web.vercel.app/class",
+      "width": 390
+    }
+  ],
+  "checks": {
+    "honest_distinct_reassessment": true,
+    "plan_export": true,
+    "upstream_path_highlight": true,
+    "no_browser_errors": true,
+    "mobile_no_document_overflow": true,
+    "video_two_to_three_minutes": true
+  },
+  "browser_errors": [],
+  "mira_before": {
+    "estimates": [
+      {
+        "concept_id": "base_cases",
+        "successes": 0,
+        "eligible_count": 3,
+        "estimate": 0.285714,
+        "performance_state": "weak"
+      },
+      {
+        "concept_id": "call_stack",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "dp_base_cases",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "function_calls",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "memoization",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "overlapping_subproblems",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "recurrence_relations",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "recursive_progress",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "recursive_tracing",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "state_definition",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "state_transitions",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "tabulation",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      }
+    ],
+    "plan_status": "ready",
+    "diagnosis_status": "supported_gap",
+    "top_path": [
+      "base_cases"
+    ],
+    "versions": {
+      "release_id": "learngraph-full-v1",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+      "seed_id": "demo_base_cases_full_seed",
+      "seed_version": 1,
+      "graph_version": "graph-v1",
+      "catalog_version": "catalog-full-v1",
+      "model_version": "baseline-v1"
+    }
+  },
+  "mira_after": {
+    "estimates": [
+      {
+        "concept_id": "base_cases",
+        "successes": 3,
+        "eligible_count": 6,
+        "estimate": 0.5,
+        "performance_state": "developing"
+      },
+      {
+        "concept_id": "call_stack",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "dp_base_cases",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "function_calls",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "memoization",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "overlapping_subproblems",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "recurrence_relations",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "recursive_progress",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "recursive_tracing",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "state_definition",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "state_transitions",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "tabulation",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      }
+    ],
+    "plan_status": "catalog_exhausted",
+    "diagnosis_status": "ambiguous",
+    "top_path": null,
+    "versions": {
+      "release_id": "learngraph-full-v1",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+      "seed_id": "demo_base_cases_full_seed",
+      "seed_version": 1,
+      "graph_version": "graph-v1",
+      "catalog_version": "catalog-full-v1",
+      "model_version": "baseline-v1"
+    }
+  },
+  "plan_export": {
+    "file": "learngraph-demo_base_cases-plan.md",
+    "sha256": "5f972a0f8dc4d81d37c75cb649def897f95cfeb4080b8a2aba4de4a529693234",
+    "bytes": 776
+  },
+  "arjun": {
+    "estimates": [
+      {
+        "concept_id": "base_cases",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "call_stack",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "dp_base_cases",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "function_calls",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "memoization",
+        "successes": 2,
+        "eligible_count": 3,
+        "estimate": 0.571429,
+        "performance_state": "developing"
+      },
+      {
+        "concept_id": "overlapping_subproblems",
+        "successes": 0,
+        "eligible_count": 3,
+        "estimate": 0.285714,
+        "performance_state": "weak"
+      },
+      {
+        "concept_id": "recurrence_relations",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "recursive_progress",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "recursive_tracing",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "state_definition",
+        "successes": 3,
+        "eligible_count": 3,
+        "estimate": 0.714286,
+        "performance_state": "ready"
+      },
+      {
+        "concept_id": "state_transitions",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      },
+      {
+        "concept_id": "tabulation",
+        "successes": 0,
+        "eligible_count": 0,
+        "estimate": null,
+        "performance_state": "unknown"
+      }
+    ],
+    "plan_status": "ready",
+    "diagnosis_status": "supported_gap",
+    "top_path": [
+      "overlapping_subproblems",
+      "memoization"
+    ],
+    "versions": {
+      "release_id": "learngraph-full-v1",
+      "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+      "seed_id": "demo_upstream_full_seed",
+      "seed_version": 1,
+      "graph_version": "graph-v1",
+      "catalog_version": "catalog-full-v1",
+      "model_version": "baseline-v1"
+    }
+  },
+  "recorded_seconds": 154.06606090000002,
+  "caption_offset_seconds": 1.64,
+  "caption_alignment": "Captions are shifted earlier by the measured lag between the script clock and the first video frame that changes after the diagnosis evidence is expanded (scene score above 0.2).",
+  "preview": {
+    "file": "preview.jpg",
+    "frame_seconds": 115.41,
+    "sha256": "b99907135049c01cdb1e5f0be3bf85cab52d45929f4f6b709475fa6ebf783612"
+  },
+  "video": {
+    "file": "walkthrough.mp4",
+    "sha256": "27dad39c798129592d764faf30ccde17e3f8b07b0d7714fb8060d3d07743fadc",
+    "bytes": 1534091,
+    "duration_seconds": 160.04,
+    "codec": "h264",
+    "width": 1364,
+    "height": 1020,
+    "audio": false,
+    "captions": "burned-in descriptive text in a lower band plus separate VTT"
+  },
+  "captions_sha256": "900bc948494edbf9e8fa7fa4c13c0f34c2cb8687217a4f3b81d1b72e2956337f",
+  "status": "pass"
+}
