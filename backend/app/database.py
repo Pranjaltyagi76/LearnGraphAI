@@ -23,6 +23,11 @@ class Database:
                 open=False,
                 timeout=3,
                 max_idle=60,
+                # Validate each pooled connection before lending it. After a Supabase Free
+                # pause/resume the pooler can close an idle connection; without this check the
+                # next request ran on it and returned 503 (observed 2026-12-22). A broken
+                # connection is now discarded and replaced within the same 3 s pool timeout.
+                check=AsyncConnectionPool.check_connection,
                 kwargs={
                     "prepare_threshold": None,
                     "connect_timeout": 3,

@@ -109,3 +109,67 @@ def test_real_missing_quota_table_fails_closed_then_recovers(isolated_database):
             assert (await db.reserve("a" * 64))[0] is True
 
     asyncio.run(exercise())
+
+
+def test_pool_validates_connections_before_lending(monkeypatch):
+    from psycopg_pool import AsyncConnectionPool
+
+    import app.database as database_module
+
+    captured = {}
+
+    class RecordingPool:
+        check_connection = AsyncConnectionPool.check_connection
+
+        def __init__(self, conninfo, **kwargs):
+            captured.update(kwargs)
+
+        async def open(self):
+            pass
+
+    monkeypatch.setattr(database_module, "AsyncConnectionPool", RecordingPool)
+    asyncio.run(Database(full_settings()).open())
+
+    assert captured["check"] is AsyncConnectionPool.check_connection
+    assert captured["timeout"] == 3 and captured["max_size"] == 1
+
+
+@pytest.mark.integration
+def test_pool_replaces_connection_closed_by_server(isolated_database):
+    """Regression for the 2026-12-22 post-resume 503: a server-closed pooled connection."""
+    from dataclasses import replace
+
+    from psycopg_pool import AsyncConnectionPool
+
+    async def terminate(pid: int) -> None:
+        async with await psycopg.AsyncConnection.connect(isolated_database) as admin:
+            await admin.execute("SELECT pg_terminate_backend(%s)", (pid,))
+        await asyncio.sleep(0.2)
+
+    async def exercise():
+        # Control: an unchecked pool lends the dead connection and the query fails.
+        async with AsyncConnectionPool(
+            isolated_database, min_size=1, max_size=1, open=False
+        ) as unchecked:
+            async with unchecked.connection() as conn:
+                pid = (await (await conn.execute("SELECT pg_backend_pid()")).fetchone())[0]
+            await terminate(pid)
+            with pytest.raises(psycopg.OperationalError):
+                async with unchecked.connection() as conn:
+                    await conn.execute("SELECT 1")
+
+        # Application pool: the same server-side close is detected and replaced.
+        db = Database(replace(full_settings(), database_url=isolated_database))
+        await db.open()
+        try:
+            async with db.connection() as conn:
+                first = await (await conn.execute("SELECT pg_backend_pid() AS pid")).fetchone()
+            await terminate(first["pid"])
+            async with db.connection() as conn:
+                second = await (await conn.execute("SELECT pg_backend_pid() AS pid")).fetchone()
+            assert second["pid"] != first["pid"]
+            assert (await db.reserve("b" * 64))[0] is True
+        finally:
+            await db.close()
+
+    asyncio.run(exercise())
