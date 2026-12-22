@@ -10,9 +10,9 @@ An explainable learning-diagnostics portfolio demo: answer a question, inspect o
 
 **Status, 22 November 2026:** P0 is accepted through Phase 5 under the owner-approved **engineering-reviewed synthetic-demo scope**. Phase 6 adds portfolio presentation and a read-only measured evaluation view. Human content validation is deferred. No student learning, calibrated mastery or causal diagnosis is claimed. [Acceptance](context/release_acceptance.md) identifies evidence and limits; [roadmap](context/phasewise_roadmap.md) records the Phase 6 exit gate.
 
-![Actual recording frame after distinct synthetic reassessment](context/evidence/phase6_preview.jpg)
+![Arjun's highlighted upstream path, an actual frame from the walkthrough](context/evidence/walkthrough-2026-12/preview.jpg)
 
-Actual frame from the **2:54 captioned hosted walkthrough**; see the [recording and transcript](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release; the December 2026 polish release adds six more (42 total).
+Actual frame from the **2:40 captioned hosted walkthrough** of the December 2026 release; [watch it](context/evidence/walkthrough-2026-12/walkthrough.mp4) or read the [captions and capture record](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release; the December 2026 polish release adds six more (42 total).
 
 ## Try it in two minutes
 
