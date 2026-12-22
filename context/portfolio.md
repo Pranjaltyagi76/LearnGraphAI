@@ -29,7 +29,7 @@ The [walkthrough](walkthrough.md) identifies the capture source, date, hashes, l
 
 > Built LearnGraph AI, an explainable learning-diagnostics prototype with a prerequisite graph, deterministic response replay, browser-local practice and distinct reassessment; deployed Next.js and FastAPI with PostgreSQL on free plans and published reproducible synthetic baseline comparisons.
 
-Use exact metrics only with their sample/scope. Do not call synthetic diagnosis scores student accuracy, a change in correctness a learning gain, an automated scan accessibility certification, or free hosting an uptime guarantee. The benchmark is public and implementation-exposed, not a blind educational study. No software license has been selected; public source availability is not a license grant.
+Use exact metrics only with their sample/scope. Do not call synthetic diagnosis scores student accuracy, a change in correctness a learning gain, an automated scan accessibility certification, or free hosting an uptime guarantee. The benchmark is public and implementation-exposed, not a blind educational study. Code and original content are released under the [MIT License](../LICENSE); the frozen release's `not_licensed` activity field predates that choice (see the README license section).
 
 ## Optional P1 decisions
 

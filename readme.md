@@ -119,4 +119,10 @@ After resuming Supabase, add `--wait-minutes 10` to poll `/ready` until the data
 | [Content review](curriculum/full-review.md), [protocol](contracts/protocol.md), [storage](context/browser_storage.md) | Content engineering checks, versions/hashes/errors and local recovery. |
 | [Acceptance](context/release_acceptance.md), [Phase 5 evidence](context/evidence/phase5_release.json) | Requirement mapping and actual deployed operations. |
 
-Repository: [Pranjaltyagi76/LearnGraphAI](https://github.com/Pranjaltyagi76/LearnGraphAI). Commits use the owner’s configured identity. No software license has been selected; public availability alone does not grant an open-source license. Third-party resources retain their terms.
+Repository: [Pranjaltyagi76/LearnGraphAI](https://github.com/Pranjaltyagi76/LearnGraphAI). Commits use the owner’s configured identity.
+
+## License
+
+[MIT](LICENSE) © 2026 Pranjal Tyagi. The license covers this repository's code and its original curriculum content (questions, lessons and synthetic profiles). Dependencies installed from npm or PyPI keep their own licenses; third-party resources linked from the documentation keep their own terms.
+
+Release `learngraph-full-v1` records `license_status: "not_licensed"` on each activity because that was its status when the release was frozen on 21 November 2026. The field belongs to the frozen v1 contract and the hashed release, so it is left unchanged; the repository license applies from 22 December 2026.
