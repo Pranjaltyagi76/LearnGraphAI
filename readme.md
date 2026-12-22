@@ -72,7 +72,7 @@ From `backend/`:
 uv sync --frozen --group dev --python 3.12
 uv run --frozen python -m scripts.analyze --release learngraph-full-v1 --profile demo_base_cases --explain
 uv run --frozen python -m scripts.evaluate_full --check ../evaluation/results/maintenance-2026-12-full-v1
-uv run --frozen python -m scripts.evaluate --check ../evaluation/results/maintenance-2026-12-regression-v1
+uv run --frozen python -m scripts.evaluate --check ../evaluation/results/maintenance-2026-12-regression-v2
 uv run --frozen pytest -q
 ```
 

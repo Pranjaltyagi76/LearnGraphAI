@@ -60,3 +60,5 @@ Both diagnosis policies tie: sixteen labeled-gap cases, Precision@1=1, Recall@3=
 ## Maintenance reproduction — 22 December 2026
 
 A database connection-pool fix (`79d1a61`, no analysis-code change) required new source-hash-bound reproduction runs: [maintenance-2026-12-regression-v1](results/maintenance-2026-12-regression-v1/manifest.json) and [maintenance-2026-12-full-v1](results/maintenance-2026-12-full-v1/manifest.json). All measured outputs equal the archived Phase 4 regression and Phase 5 full-track runs apart from commit/timestamp provenance. No metric or interpretation above changes. See [benchmark](../context/benchmark.md).
+
+The dev-only httpx → httpx2 swap (`7bd245c`) changed the pinned lockfile, so [maintenance-2026-12-regression-v2](results/maintenance-2026-12-regression-v2/manifest.json) supersedes v1 for CI; outputs are unchanged.

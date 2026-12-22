@@ -27,7 +27,7 @@ From `backend/`, inspect a real offline analysis and reproduce both saved audits
 uv run --frozen python -m scripts.analyze --release learngraph-full-v1 --profile demo_base_cases --explain
 uv run --frozen python -m scripts.freeze_full_audit
 uv run --frozen python -m scripts.evaluate_full --check ../evaluation/results/maintenance-2026-12-full-v1
-uv run --frozen python -m scripts.evaluate --check ../evaluation/results/maintenance-2026-12-regression-v1
+uv run --frozen python -m scripts.evaluate --check ../evaluation/results/maintenance-2026-12-regression-v2
 ```
 
 `--check` verifies current implementation/input hashes and exact measured outputs; a mismatch is a useful failure, not permission to regenerate a passing report. Pin the reported source revision when comparing an older archived run. The public benchmark is not independent student validation.
