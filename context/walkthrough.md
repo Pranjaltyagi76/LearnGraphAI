@@ -37,6 +37,16 @@ node scripts/capture-walkthrough.mjs walkthrough-YYYY-MM
 
 It uses five shared-quota analyses; on any denial or failure it stops instead of showing a fabricated result.
 
+### 60-second cut
+
+[`walkthrough-60s.mp4`](evidence/walkthrough-2026-12/walkthrough-60s.mp4) is a 59.96-second cut of this video for sharing where 2:40 is too long: 1364×1020, H.264, 25 fps, no audio, 1.11 MB. Captions are burned in, with a matching [`walkthrough-60s.vtt`](evidence/walkthrough-2026-12/walkthrough-60s.vtt). It keeps every chapter except the second practice, which repeats the first one's caption. The practice and reassessment each show the question, the answer being checked and the graded result.
+
+It is cut the same way as the GIF below: nothing is re-recorded or retouched, each segment stays inside one chapter, and the repaint frames are excluded. The script also confirms the output has no dark frames. [`short.json`](evidence/walkthrough-2026-12/short.json) records every segment and the hashes. To rebuild from `frontend/` (it refuses to overwrite):
+
+```powershell
+node scripts/make-walkthrough-short.mjs walkthrough-YYYY-MM
+```
+
 ### README GIF
 
 [`walkthrough.gif`](evidence/walkthrough-2026-12/walkthrough.gif) is a 27.55-second looping cut of this video, 800×598, 10 fps, 0.99 MB. Nothing is re-recorded or retouched. It uses eight segments from seven chapters, each keeping its own caption: landing, Mira's analysis, the diagnosis evidence, the 3/6 result, Arjun's path, the class overview and the audit. Practice, reassessment and the plan download appear only in the full video.

@@ -12,7 +12,7 @@ An explainable learning-diagnostics portfolio demo: answer a question, inspect o
 
 ![28-second loop cut from the captioned walkthrough: landing, Mira's supported base-case gap and its evidence, the 3/6 developing result, Arjun's highlighted upstream path, the class overview and the measured audit](context/evidence/walkthrough-2026-12/walkthrough.gif)
 
-A 28-second loop cut, without retouching, from the **2:40 captioned hosted walkthrough** of the December 2026 release ([how it was cut](context/walkthrough.md#readme-gif)); [watch the full video](context/evidence/walkthrough-2026-12/walkthrough.mp4) or read the [captions and capture record](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release; the December 2026 polish release adds six more (42 total).
+A 28-second loop cut, without retouching, from the **2:40 captioned hosted walkthrough** of the December 2026 release ([how it was cut](context/walkthrough.md#readme-gif)); [watch the full video](context/evidence/walkthrough-2026-12/walkthrough.mp4), the [60-second cut](context/evidence/walkthrough-2026-12/walkthrough-60s.mp4) or read the [captions and capture record](context/walkthrough.md). This is synthetic demonstration history, not a student result. [Green source CI](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/44991713877) and 36 passing browser tests support the Phase 6 release; the December 2026 polish release adds six more (42 total).
 
 ## Try it in two minutes
 

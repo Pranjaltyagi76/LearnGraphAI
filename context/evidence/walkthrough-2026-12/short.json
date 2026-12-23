@@ -1,0 +1,143 @@
+{
+  "made_at": "2026-12-23T07:23:42.084Z",
+  "method": "Cut from the archived captioned walkthrough without re-recording or retouching; plain cuts between segments, each inside one chapter with its own burned-in caption. Segments avoid the frames where Playwright's full-page screenshots repainted the recorded viewport.",
+  "source_video": "walkthrough.mp4",
+  "source_sha256": "27dad39c798129592d764faf30ccde17e3f8b07b0d7714fb8060d3d07743fadc",
+  "capture_source_commit": "ab4087aad6f4edf25dd9dc328ab5ddfe6693fb24",
+  "script_sha256": "959ab3cc5578962f664882af3158a49acc1be2ad1455406672c0514610afa42c",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r",
+  "codec": "h264",
+  "width": 1364,
+  "height": 1020,
+  "frame_rate": "25/1",
+  "audio": false,
+  "planned_seconds": 59.95,
+  "duration_seconds": 59.96,
+  "bytes": 1105169,
+  "sha256": "7cb0eca9eb922d8dfb12d2bbcf607dc4f018b854eba3fa17f15d18696267382a",
+  "captions_sha256": "a8f4971c5d53443ea0ecc1372980c9a65c0348e28f55b995c84c494f173ab6ac",
+  "repaint_frames_excluded_seconds": [
+    [
+      10.4,
+      10.64
+    ],
+    [
+      22.36,
+      22.72
+    ],
+    [
+      80.32,
+      80.56
+    ],
+    [
+      102.88,
+      103.28
+    ],
+    [
+      116.6,
+      116.68
+    ]
+  ],
+  "dark_frames_in_output": 0,
+  "chapters_left_out": [
+    4
+  ],
+  "segments": [
+    {
+      "label": "landing",
+      "chapter": 0,
+      "caption": "LearnGraph AI finds the concept behind a mistake. Synthetic learners, no account and no LLM. Start with the 2-minute demo.",
+      "start_seconds": 0.36,
+      "duration_seconds": 5,
+      "short_start_seconds": 0
+    },
+    {
+      "label": "Mira: Analyze this learner",
+      "chapter": 1,
+      "caption": "Mira's history is synthetic and stays in this browser. One explicit, server-graded analysis; the guided checklist tracks each step.",
+      "start_seconds": 9.31,
+      "duration_seconds": 0.95,
+      "short_start_seconds": 5
+    },
+    {
+      "label": "Mira: analysis and guided checklist",
+      "chapter": 1,
+      "caption": "Mira's history is synthetic and stays in this browser. One explicit, server-graded analysis; the guided checklist tracks each step.",
+      "start_seconds": 10.86,
+      "duration_seconds": 4,
+      "short_start_seconds": 5.95
+    },
+    {
+      "label": "diagnosis evidence",
+      "chapter": 2,
+      "caption": "Base cases 0/3 correct, function calls 3/3: a supported gap on base cases itself. Each supporting response links to the timeline.",
+      "start_seconds": 23.96,
+      "duration_seconds": 6,
+      "short_start_seconds": 9.95
+    },
+    {
+      "label": "fresh practice: answer, check, graded result",
+      "chapter": 3,
+      "caption": "Fresh practice 1: a distinct question, graded on the server. Retrying one would not add another observation.",
+      "start_seconds": 38.38,
+      "duration_seconds": 5,
+      "short_start_seconds": 15.95
+    },
+    {
+      "label": "distinct reassessment: answer, check, graded result",
+      "chapter": 5,
+      "caption": "A different same-skill reassessment. This scripted correct answer demonstrates the interface, not student learning.",
+      "start_seconds": 68.39,
+      "duration_seconds": 5,
+      "short_start_seconds": 20.95
+    },
+    {
+      "label": "3/6 result, still developing",
+      "chapter": 6,
+      "caption": "Result: 3/6 eligible correct, 0.5 smoothed correctness, still developing. The question pool is exhausted; no mastery is claimed.",
+      "start_seconds": 80.99,
+      "duration_seconds": 6,
+      "short_start_seconds": 25.95
+    },
+    {
+      "label": "plan download",
+      "chapter": 7,
+      "caption": "The current plan downloads as readable Markdown: evidence, hypothesis, next steps, limits and pinned versions.",
+      "start_seconds": 94.01,
+      "duration_seconds": 4,
+      "short_start_seconds": 31.95
+    },
+    {
+      "label": "Arjun's highlighted upstream path",
+      "chapter": 8,
+      "caption": "Arjun's weakness is upstream: the graph highlights the path from overlapping subproblems to memoization.",
+      "start_seconds": 104.01,
+      "duration_seconds": 7,
+      "short_start_seconds": 35.95
+    },
+    {
+      "label": "class overview",
+      "chapter": 9,
+      "caption": "A read-only class overview compares all four synthetic learners. No live request, accounts or student records.",
+      "start_seconds": 117.01,
+      "duration_seconds": 5,
+      "short_start_seconds": 42.95
+    },
+    {
+      "label": "measured audit",
+      "chapter": 10,
+      "caption": "The frozen audit reports that per-concept smoothing loses to a global baseline on log loss and Brier. The result is published unchanged.",
+      "start_seconds": 130.02,
+      "duration_seconds": 6,
+      "short_start_seconds": 47.95
+    },
+    {
+      "label": "limits and hosting",
+      "chapter": 11,
+      "caption": "Free hosting within quotas. Human content review, accounts and real mentors are deferred. Source and reproduction steps are public.",
+      "start_seconds": 145.02,
+      "duration_seconds": 6,
+      "short_start_seconds": 53.95
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+LearnGraph AI finds the concept behind a mistake. Synthetic learners, no account and no LLM. Start with the 2-minute demo.
+
+00:00:05.000 --> 00:00:09.950
+Mira's history is synthetic and stays in this browser. One explicit, server-graded analysis; the guided checklist tracks each step.
+
+00:00:09.950 --> 00:00:15.950
+Base cases 0/3 correct, function calls 3/3: a supported gap on base cases itself. Each supporting response links to the timeline.
+
+00:00:15.950 --> 00:00:20.950
+Fresh practice 1: a distinct question, graded on the server. Retrying one would not add another observation.
+
+00:00:20.950 --> 00:00:25.950
+A different same-skill reassessment. This scripted correct answer demonstrates the interface, not student learning.
+
+00:00:25.950 --> 00:00:31.950
+Result: 3/6 eligible correct, 0.5 smoothed correctness, still developing. The question pool is exhausted; no mastery is claimed.
+
+00:00:31.950 --> 00:00:35.950
+The current plan downloads as readable Markdown: evidence, hypothesis, next steps, limits and pinned versions.
+
+00:00:35.950 --> 00:00:42.950
+Arjun's weakness is upstream: the graph highlights the path from overlapping subproblems to memoization.
+
+00:00:42.950 --> 00:00:47.950
+A read-only class overview compares all four synthetic learners. No live request, accounts or student records.
+
+00:00:47.950 --> 00:00:53.950
+The frozen audit reports that per-concept smoothing loses to a global baseline on log loss and Brier. The result is published unchanged.
+
+00:00:53.950 --> 00:00:59.950
+Free hosting within quotas. Human content review, accounts and real mentors are deferred. Source and reproduction steps are public.
