@@ -37,6 +37,16 @@ node scripts/capture-walkthrough.mjs walkthrough-YYYY-MM
 
 It uses five shared-quota analyses; on any denial or failure it stops instead of showing a fabricated result.
 
+### README GIF
+
+[`walkthrough.gif`](evidence/walkthrough-2026-12/walkthrough.gif) is a 27.55-second looping cut of this video, 800×598, 10 fps, 0.99 MB. Nothing is re-recorded or retouched. It uses eight segments from seven chapters, each keeping its own caption: landing, Mira's analysis, the diagnosis evidence, the 3/6 result, Arjun's path, the class overview and the audit. Practice, reassessment and the plan download appear only in the full video.
+
+The video contains five short dark frames (0.1–0.4 s each) where Playwright's full-page screenshots repainted the recorded viewport. These are capture artifacts, not app behaviour. The script finds them by brightness and refuses any segment that includes one, so Mira's chapter is cut in two around the repaint at 10.40–10.64 s. [`gif.json`](evidence/walkthrough-2026-12/gif.json) records every segment, the excluded frames, and the source and output hashes. To rebuild from `frontend/` (it refuses to overwrite):
+
+```powershell
+node scripts/make-walkthrough-gif.mjs walkthrough-YYYY-MM
+```
+
 ## Phase 6 walkthrough (archived, 22 November 2026)
 
 This is a real, silent screen recording of the public synthetic demo, with burned-in descriptive captions and a separate WebVTT transcript. No mocked API, altered learner result, stock UI, invented student, or voice impersonation is used. The capture manifest below records the actual date, source, request statuses, release identity, duration and file hashes.

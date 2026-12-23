@@ -1,0 +1,96 @@
+{
+  "made_at": "2026-12-23T06:48:39.202Z",
+  "method": "Cut from the archived captioned walkthrough without re-recording or retouching; plain cuts between segments, looping. Segments avoid the frames where Playwright's full-page screenshots repainted the recorded viewport.",
+  "repaint_frames_excluded_seconds": [
+    [
+      10.4,
+      10.64
+    ],
+    [
+      22.36,
+      22.72
+    ],
+    [
+      80.32,
+      80.56
+    ],
+    [
+      102.88,
+      103.28
+    ],
+    [
+      116.6,
+      116.68
+    ]
+  ],
+  "source_video": "walkthrough.mp4",
+  "source_sha256": "27dad39c798129592d764faf30ccde17e3f8b07b0d7714fb8060d3d07743fadc",
+  "capture_source_commit": "ab4087aad6f4edf25dd9dc328ab5ddfe6693fb24",
+  "script_sha256": "0c3f9cddd381e44d79b071f40a10ca0f63ffe3ab8bc507f041bf258a29488b80",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r",
+  "fps": 10,
+  "width": 800,
+  "height": 598,
+  "frames": 276,
+  "duration_seconds": 27.55,
+  "bytes": 990399,
+  "sha256": "abd723c863162e540a4880b79b6f0cf858cbe5f5f4812eaecf6546d85abe0649",
+  "segments": [
+    {
+      "label": "landing",
+      "chapter": 0,
+      "caption": "LearnGraph AI finds the concept behind a mistake. Synthetic learners, no account and no LLM. Start with the 2-minute demo.",
+      "start_seconds": 0.36,
+      "duration_seconds": 3
+    },
+    {
+      "label": "Mira: Analyze this learner",
+      "chapter": 1,
+      "caption": "Mira's history is synthetic and stays in this browser. One explicit, server-graded analysis; the guided checklist tracks each step.",
+      "start_seconds": 9.31,
+      "duration_seconds": 0.95
+    },
+    {
+      "label": "Mira: analysis and guided checklist",
+      "chapter": 1,
+      "caption": "Mira's history is synthetic and stays in this browser. One explicit, server-graded analysis; the guided checklist tracks each step.",
+      "start_seconds": 10.86,
+      "duration_seconds": 2.6
+    },
+    {
+      "label": "diagnosis evidence",
+      "chapter": 2,
+      "caption": "Base cases 0/3 correct, function calls 3/3: a supported gap on base cases itself. Each supporting response links to the timeline.",
+      "start_seconds": 23.96,
+      "duration_seconds": 4
+    },
+    {
+      "label": "3/6 result, still developing",
+      "chapter": 6,
+      "caption": "Result: 3/6 eligible correct, 0.5 smoothed correctness, still developing. The question pool is exhausted; no mastery is claimed.",
+      "start_seconds": 80.99,
+      "duration_seconds": 4
+    },
+    {
+      "label": "Arjun's highlighted upstream path",
+      "chapter": 8,
+      "caption": "Arjun's weakness is upstream: the graph highlights the path from overlapping subproblems to memoization.",
+      "start_seconds": 104.01,
+      "duration_seconds": 5
+    },
+    {
+      "label": "class overview",
+      "chapter": 9,
+      "caption": "A read-only class overview compares all four synthetic learners. No live request, accounts or student records.",
+      "start_seconds": 117.01,
+      "duration_seconds": 4
+    },
+    {
+      "label": "measured audit",
+      "chapter": 10,
+      "caption": "The frozen audit reports that per-concept smoothing loses to a global baseline on log loss and Brier. The result is published unchanged.",
+      "start_seconds": 130.02,
+      "duration_seconds": 4
+    }
+  ]
+}
