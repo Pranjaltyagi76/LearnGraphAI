@@ -217,10 +217,16 @@ Review dry-run paths before upload; private environment files/dependency directo
 ## Frontend polish release — 22 December 2026
 
 - **Source:** `ef5aaa8` (clean tree), [CI run #28](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/50980367478) green. Adds `/class`, guided demo steps, Markdown plan export, hypothesis-path highlighting and landing changes; all static or browser-local, no new service or API call.
-- **Current web:** `dpl_NAEPmSaGkbTPXuPBcL1SMbu5wMtS`, READY on `learngraph-ai-web.vercel.app`, uploaded with official CLI 66.6.0 from the repository root after a dry run (253 files; both `.env.local` files excluded). Basic plan-default build machine. Previous web `dpl_FpTVaKghnp23kW72xuftj5FvHSRQ` is the rollback target. API `dpl_xZw5F85r11TCXn1j7jw4Yo75YRPb` unchanged.
+- **Web (superseded 24 December 2026):** `dpl_NAEPmSaGkbTPXuPBcL1SMbu5wMtS`, READY on `learngraph-ai-web.vercel.app`, uploaded with official CLI 66.6.0 from the repository root after a dry run (253 files; both `.env.local` files excluded). Basic plan-default build machine. Previous web `dpl_FpTVaKghnp23kW72xuftj5FvHSRQ` is the rollback target. API `dpl_xZw5F85r11TCXn1j7jw4Yo75YRPb` unchanged.
 - **Verified:** `/`, `/class`, `/learn`, `/examples`, `/examples/demo_upstream`, `/evaluation`, `/methodology` return 200; production click-through from the landing demo button to a server-graded Mira analysis.
 
 ## Pre-interview demo check — 22 December 2026
 
 - Added `backend/scripts/demo_check.py` (standard library only) and eight offline tests. Not pinned by either benchmark audit; no dependency or API change.
 - First production run: all ten checks passed (five web routes, `/health`, `/ready`, release `learngraph-full-v1` with CORS for the web origin, Mira seed with 84 activities, one live analysis returning base cases 0/3, function calls 3/3 and a supported gap). A deliberately unreachable API run exited 1 with "API unreachable" and did not blame the database.
+
+## BKT evaluation page release — 24 December 2026
+
+- **Source:** `b379d22` (clean tree), [CI run](https://github.com/Pranjaltyagi76/LearnGraphAI/actions/runs/51526531045) green. Adds the "A later offline check: BKT" section to `/evaluation` from hash-checked static data (`frontend/lib/generated/evaluation-bkt-v1.json`); no new service, API call or runtime BKT.
+- **Current web:** `dpl_5aAmw6NbYQ1q31REvUfdnRYsPn5n`, READY on `learngraph-ai-web.vercel.app`, uploaded with official CLI 66.6.0 from the repository root after a dry run (287 files, 18.3 MB; both `.env.local` files excluded). Basic plan-default build machine; no paid feature. Previous web `dpl_NAEPmSaGkbTPXuPBcL1SMbu5wMtS` is the rollback target. API `dpl_xZw5F85r11TCXn1j7jw4Yo75YRPb` unchanged.
+- **Verified:** the live `/evaluation` page shows the three-model BKT table with the archived values, the fragility and development statements and the BKT run commit, with no horizontal overflow. `demo_check` against production then passed all ten checks (READY FOR DEMO), including `/ready` and one live Mira analysis.
