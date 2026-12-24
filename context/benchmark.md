@@ -186,3 +186,22 @@ Offline BKT comparison, fixed in [bkt_protocol.md](../evaluation/bkt_protocol.md
 - **Not robust:** 397 grid points fit training within 1 nat of the best; across them test log loss ranges 0.315192–0.459473, Brier 0.079502–0.137927 and ROC AUC 0.717288–0.928184. The margin over the global rate on log loss (0.016) is far smaller than the spread caused by fits the training data cannot tell apart.
 - **Development, 36 predictions:** BKT log loss 0.971423 versus 0.767528 for per-concept smoothing and 0.979343 for the global rate; ROC AUC 0 for both BKT and smoothing. Every development sequence is incorrect, incorrect, correct, the reverse of the training pattern.
 - **Interpretation:** on this synthetic packet BKT's test win is real under the fixed protocol but fragile, and it does not justify replacing the deterministic estimator. A useful BKT comparison needs more varied training sequences than this packet provides. No claim about real learners, mastery or learning gains.
+
+## BKT rerun on varied synthetic data — 24 December 2026
+
+Protocol [bkt_varied_protocol.md](../evaluation/bkt_varied_protocol.md) was committed (`6e23f3f`) before any model was fitted on [varied synthetic data v1](../evaluation/varied_data_protocol.md). The driver was committed (`573b989`) before the run. Measured once from that clean commit into [phase7-bkt-varied-v1](../evaluation/results/phase7-bkt-varied-v1/report.md), and CI reproduces it byte for byte.
+
+- **Fit:** 2,242 training responses in 558 learner-concept sequences. Shared BKT L0 0.65, T 0.00, G 0.30, S 0.15, with guess at the 0.30 cap and learning at zero. Per-concept BKT fitted 11 concepts separately; tabulation had 5 training sequences and used the shared fit.
+- **Test, 1,667 predictions** (1,043 correct, 624 incorrect):
+
+| Model | Log loss ↓ | Brier ↓ | ROC AUC ↑ | Average precision ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| Global rate | 0.665766 | 0.236258 | 0.500000 | 0.625675 |
+| Per-concept smoothing | 0.651639 | 0.229875 | 0.617912 | 0.699350 |
+| Shared BKT | 0.638755 | 0.222122 | 0.626438 | 0.705097 |
+| Per-concept BKT | 0.652557 | 0.227337 | 0.610406 | 0.696180 |
+| Oracle (simulator's true probabilities, reference only) | 0.533192 | 0.179163 | 0.788932 | 0.858245 |
+
+- **By the pre-registered rule,** shared BKT beats both baselines on all four test metrics, and development agrees. Unlike the first comparison, the result is stable. Only 3 grid points fit training within 1 nat, and all give test log loss 0.638755–0.641472, Brier 0.222122–0.223161 and ROC AUC 0.626438–0.626921, still better than both baselines.
+- **Per-concept BKT** beats both baselines only on Brier on test, and is worse than shared BKT on every test metric. Several per-concept fits sit at grid edges, and some concepts have few training sequences.
+- **Interpretation:** the margins are small. Measured as a share of the log-loss gap between the global rate and the oracle, shared BKT closes about 20% and smoothing about 11%. The fitted learning rate is zero, so BKT's advantage here comes from modelling each learner-concept as known or unknown with a high guess floor, not from modelling learning, even though the simulator learns. None of these models uses item difficulty or learner ability across concepts, which is where most of the remaining gap lies. Results describe fit to this simulator only. They are not evidence about real learners, and the production estimator is unchanged.
