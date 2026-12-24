@@ -1,0 +1,67 @@
+{
+  "models": {
+    "pfa": {
+      "iterations": 6,
+      "weights": {
+        "concept:base_cases": 0.7705053909157343,
+        "concept:call_stack": 0.6676845898034199,
+        "concept:dp_base_cases": 0.5550434101841539,
+        "concept:function_calls": 0.9230867832578342,
+        "concept:memoization": 0.6793752232588163,
+        "concept:overlapping_subproblems": 0.7449773748425768,
+        "concept:recurrence_relations": 0.605320031774069,
+        "concept:recursive_progress": 0.5686210646411929,
+        "concept:recursive_tracing": 0.5980991373695197,
+        "concept:state_definition": 1.1401970836787292,
+        "concept:state_transitions": 0.5845997096206814,
+        "concept:tabulation": 0.5026663611133224,
+        "fails": -0.5451967864384876,
+        "wins": 0.29777645417061105
+      }
+    },
+    "pfa_difficulty": {
+      "iterations": 6,
+      "weights": {
+        "concept:base_cases": 1.1476455343171499,
+        "concept:call_stack": 1.1086434845550113,
+        "concept:dp_base_cases": 0.999058174219656,
+        "concept:function_calls": 1.3146710068017566,
+        "concept:memoization": 1.1224212133429952,
+        "concept:overlapping_subproblems": 1.1879113707501912,
+        "concept:recurrence_relations": 1.048902834014665,
+        "concept:recursive_progress": 1.0112891731751028,
+        "concept:recursive_tracing": 1.0407666269819518,
+        "concept:state_definition": 1.5780102973974302,
+        "concept:state_transitions": 1.0210828083904135,
+        "concept:tabulation": 0.9461532006025407,
+        "difficulty": -1.71946967743531,
+        "fails": -0.4175383058124478,
+        "wins": 0.42986719583497174
+      }
+    },
+    "pfa_difficulty_ability": {
+      "iterations": 6,
+      "weights": {
+        "concept:base_cases": 0.6554247344983323,
+        "concept:call_stack": 0.6166162561118983,
+        "concept:dp_base_cases": 0.4505074752303226,
+        "concept:function_calls": 1.3378563502394458,
+        "concept:memoization": 0.622621109395493,
+        "concept:overlapping_subproblems": 0.6525119345295264,
+        "concept:recurrence_relations": 0.4921556665216977,
+        "concept:recursive_progress": 0.46082077383938347,
+        "concept:recursive_tracing": 0.5710720417998348,
+        "concept:state_definition": 1.1453729430481994,
+        "concept:state_transitions": 0.5311647727364277,
+        "concept:tabulation": 0.601898978778753,
+        "difficulty": -1.6389758606764513,
+        "fails": -0.22543399108398954,
+        "other": 0.7257887432274294,
+        "wins": 0.3031569956894538
+      }
+    }
+  },
+  "penalty": 1.0,
+  "protocol": "evaluation/difficulty_protocol.md",
+  "training_rows": 2242
+}

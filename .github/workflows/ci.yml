@@ -54,7 +54,7 @@ jobs:
       - run: uv run --frozen python -m scripts.evaluate_bkt --check ../evaluation/results/phase7-bkt-v1
       - run: uv run --frozen python -m scripts.freeze_varied_data
       - run: uv run --frozen python -m scripts.evaluate_bkt_varied --check ../evaluation/results/phase7-bkt-varied-v1
-      - run: uv run --frozen python -m scripts.evaluate_difficulty --check ../evaluation/results/phase7-difficulty-v1
+      - run: uv run --frozen python -m scripts.evaluate_difficulty --check ../evaluation/results/phase7-difficulty-v2
 
   frontend:
     runs-on: ubuntu-latest

@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "exposure": "Protocol committed before fitting; test scored once; no tuning",
+  "input_hashes_lf": {
+    "evaluation/difficulty_protocol.md": "cc21eaf2df0ed737cd984c31ec4d5276db8b80387fa9de1d37134b6fc0f470be",
+    "evaluation/results/phase7-bkt-varied-v1/development.json": "f6e0a705dc33ee74f11414dff7d2354024bb1841aa39560e67cd7b0696f5bf0b",
+    "evaluation/results/phase7-bkt-varied-v1/manifest.json": "b5c3498a36e3a214832a78970000f4851ff4b57cae332b7085b8f7878e6e0ceb",
+    "evaluation/results/phase7-bkt-varied-v1/test.json": "19d52bd3740a1c47575361d0439c7f45cdcf4a48b721bd005295b8bd40ae2755",
+    "evaluation/varied-manifest.v1.json": "39cbd3bda77d9c31f2f58d936d5769094eba3d975c3f21dddcefadbaaaf4b388",
+    "evaluation/varied-scenarios.v1.json": "2c00ea686a52af1937321c0169e400e1bb7ce70312096cfc691bb0602db1db9e",
+    "evaluation/varied-truth.v1.json": "2a12dda3a82c582dbcb7c7a6b3bca9b24497336ec7ba5b42de54ce98600126d9"
+  },
+  "measured_at": "2026-12-24T07:22:20.354Z",
+  "output_hashes": {
+    "development.json": "28072e8be9f43e2704f5cd8e37a488cc78325476ff9ca39de717198609a0f0e0",
+    "fit.json": "680ad783702c7271c479b09c406f0bd49ea5d26799a3e86e6b976e3d46645fef",
+    "test.json": "4baf266fcdfb07dd5469a6b5a67901319d62fd49646ae6a3a4235b0c18c16e44"
+  },
+  "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+  "source_commit": "96796d71d835784157241e68886b9006cf097f07",
+  "source_dirty": false,
+  "source_hashes_lf": {
+    "backend/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/analysis.py": "97edee46a9e394ce37829006fd74de7cbd22faee5138c1a1a1e4377b7fe48b55",
+    "backend/app/config.py": "6e4e01f7d8ff44ff184d9a8a413c1c3f009b32221b26c0411f9f6dcbfc86f73c",
+    "backend/app/contracts.py": "77d0b919b4e6de100ffcda7a10b5bb6c9843fb20a5de6d2d99008e1a6371916a",
+    "backend/app/database.py": "a47a9967640c2310fa69d1ea9b36568013bc060f53a01312a0ba47f8a2f4ad87",
+    "backend/app/diagnosis.py": "b201550c8914c1462b39a3cfb84d09e00c910bfb63590563ef45d08b89e90909",
+    "backend/app/explanation.py": "fc9d7195b36366f87aadd3b11bfedff21db48009c19af3d983088c409e8a2d06",
+    "backend/app/graph.py": "9c8ab49cfa9f49a7121d5b87fd5f5bb286a709e56f483195eb5e9ef2fb033ec3",
+    "backend/app/main.py": "04875ecd75929e112e6b29fd8a1ddb1a0bff66755e5508cf6cf839bdb1a6abe6",
+    "backend/app/published.py": "3d70c3b88be98735e99e3ad1454707d79221ab998243c68acadd8234674005b9",
+    "backend/app/recommendation.py": "99d02ec88149d77d7eab4ccca5c20fdb4662f1432420989e1274fd8e798b6d2e",
+    "backend/app/release.py": "6ffc9215db01c8a9041056b9a1417f10af3571e162fd6638985896135efbd5d4",
+    "backend/app/replay.py": "5f0ca18aafefdf3da95d373ba8f8d2ba6247cf6f50ebcc18996c61084e9955ad",
+    "backend/app/telemetry.py": "013863d8d33a1f2668b21fa7809fb856eb173c53b95a3a4d7e32a05d057bcde7",
+    "backend/app/validation.py": "2f8b76a3a304747ec4c7cbf9b4b527f80f79b49b883d144c1ef1879ae48431d8",
+    "backend/evaluation/__init__.py": "bb0cadd454d8d99c07e395aadadd4eb2a7004275d09df5deaed81da417c649fa",
+    "backend/evaluation/audit.py": "b4d87fe3fb5c4f1e4c20bbed1b704f89674dacf8c9f6691f782f7322cbd44b77",
+    "backend/evaluation/metrics.py": "5cea57dacc3c58d067ed3461518e86d97e517a64050fd5b9da893b2f6b634cf0",
+    "backend/evaluation/runner.py": "a168309bc8d1b8154ab124b6be69362d10d8820cb32cd09c36db0a3b0afb73df",
+    "backend/experiments/__init__.py": "69a0cbfd04b9f9df2fcd1da791277ef1d2e714d8fa1ff983c8e539832c8b04ee",
+    "backend/experiments/logistic.py": "c8745221935f4fae8be326d46444647ef91dca67bce02df4e54a89dab894140d",
+    "backend/scripts/evaluate_bkt_varied.py": "4ebec79a43277e75f4dce5db7ad3ca383279def9867334011592ca012151c2af",
+    "backend/scripts/evaluate_difficulty.py": "2b015c71fa4baa6f7eb91b2b9f08a95550f2c0a52554d383e025d79888b8f2de"
+  }
+}
