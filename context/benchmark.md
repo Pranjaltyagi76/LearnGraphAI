@@ -205,3 +205,25 @@ Protocol [bkt_varied_protocol.md](../evaluation/bkt_varied_protocol.md) was comm
 - **By the pre-registered rule,** shared BKT beats both baselines on all four test metrics, and development agrees. Unlike the first comparison, the result is stable. Only 3 grid points fit training within 1 nat, and all give test log loss 0.638755–0.641472, Brier 0.222122–0.223161 and ROC AUC 0.626438–0.626921, still better than both baselines.
 - **Per-concept BKT** beats both baselines only on Brier on test, and is worse than shared BKT on every test metric. Several per-concept fits sit at grid edges, and some concepts have few training sequences.
 - **Interpretation:** the margins are small. Measured as a share of the log-loss gap between the global rate and the oracle, shared BKT closes about 20% and smoothing about 11%. The fitted learning rate is zero, so BKT's advantage here comes from modelling each learner-concept as known or unknown with a high guess floor, not from modelling learning, even though the simulator learns. None of these models uses item difficulty or learner ability across concepts, which is where most of the remaining gap lies. Results describe fit to this simulator only. They are not evidence about real learners, and the production estimator is unchanged.
+
+## Difficulty-aware prediction on varied synthetic data — 24 December 2026
+
+Protocol [difficulty_protocol.md](../evaluation/difficulty_protocol.md) was committed (`66d086e`) before any model was fitted, and the models and driver were committed (`29e689f`) before the run. Measured once from that clean commit into [phase7-difficulty-v1](../evaluation/results/phase7-difficulty-v1/report.md); CI reproduces it byte for byte. Logistic models (Performance Factors Analysis, PFA) are fitted in plain Python with a fixed L2 penalty of 1.0 on 2,242 training responses; no dependency was added. Global-rate, smoothing, shared-BKT and oracle rows are copied unchanged from the BKT rerun.
+
+- **Test, 1,667 predictions:**
+
+| Model | Log loss ↓ | Brier ↓ | ROC AUC ↑ | Average precision ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| Shared BKT | 0.638755 | 0.222122 | 0.626438 | 0.705097 |
+| Per-concept smoothing | 0.651639 | 0.229875 | 0.617912 | 0.699350 |
+| Global rate | 0.665766 | 0.236258 | 0.500000 | 0.625675 |
+| Oracle (simulator's true probabilities, reference only) | 0.533192 | 0.179163 | 0.788932 | 0.858245 |
+| PFA | 0.635419 | 0.221204 | 0.626351 | 0.713880 |
+| PFA + difficulty | 0.631682 | 0.219721 | 0.631390 | 0.718668 |
+| PFA + difficulty + ability | 0.605965 | 0.208417 | 0.693831 | 0.772140 |
+
+- **Question 1, difficulty:** adding catalog difficulty to PFA lowers test log loss 0.635419 → 0.631682 and Brier 0.221204 → 0.219721, so it helps by the pre-registered rule; development agrees. The gain is small. The fitted difficulty weight is -1.72 per unit of difficulty, about 0.69 logits across the catalog's 0.20–0.60 range.
+- **Question 2, overall:** both difficulty-aware models beat the global rate, smoothing and shared BKT on all four test metrics, and on development. Most of the gain comes from the other-concept ability proxy (weight 0.73), not from difficulty. Plain PFA alone already edges shared BKT on log loss, Brier and average precision.
+- **Gap to the oracle:** measured as a share of the test log-loss gap between the global rate and the oracle, shared BKT closes about 20%, PFA 23%, PFA + difficulty 26% and PFA + difficulty + ability 45%.
+- **Sensitivity:** refitting with penalties 0.1 and 10 gives test log loss 0.630298–0.634340 for PFA + difficulty and 0.604654–0.608204 with ability, so the conclusions do not depend on the penalty.
+- **Interpretation:** the simulator uses catalog difficulty directly and gives each learner one ability across concepts, and these models were built to use exactly that structure. So the result shows they can recover structure the simulator puts in. It does not show that authored difficulty is accurate for real learners, and it is not a learning-gain claim. The production estimator is unchanged; promoting any model would need real evidence and its own decision.
