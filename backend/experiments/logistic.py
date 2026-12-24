@@ -3,10 +3,23 @@
 Offline research code for evaluation/difficulty_protocol.md. Not imported by the API.
 """
 
-from math import exp, fsum
+from decimal import Context, Decimal
+from math import fsum
 
 TOLERANCE = 1e-10
 MAX_ITERATIONS = 100
+# math.exp and math.log are not correctly rounded on every platform, so their last bit can
+# differ between Windows and Linux. Decimal arithmetic is specified exactly, so these give the
+# same float everywhere (protocol amendment 1).
+_CONTEXT = Context(prec=40)
+
+
+def exp(x: float) -> float:
+    return float(_CONTEXT.exp(Decimal(x)))
+
+
+def log(x: float) -> float:
+    return float(_CONTEXT.ln(Decimal(x)))
 
 
 def sigmoid(z: float) -> float:

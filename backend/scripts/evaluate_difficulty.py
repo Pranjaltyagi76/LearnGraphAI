@@ -12,18 +12,18 @@ import platform
 import subprocess
 import sys
 from datetime import UTC, datetime
-from math import log
 from pathlib import Path
 
 from app.release import load_release
 from app.replay import replay
 from evaluation.metrics import prediction_metrics
-from experiments.logistic import fit, predict
+from experiments.logistic import fit, log, predict
 from scripts.evaluate_bkt_varied import graded, load_data
 from scripts.freeze_full_audit import ROOT, encoded
 
 PROTOCOL = "evaluation/difficulty_protocol.md"
 RERUN = ROOT / "evaluation/results/phase7-bkt-varied-v1"
+VERSION = "v2"
 PENALTY = 1.0
 SENSITIVITY_PENALTIES = (0.1, 10.0)
 COPIED = ("global_rate", "concept_smoothed", "bkt_shared", "oracle")
@@ -239,13 +239,17 @@ def fmt(value) -> str:
 def report(outputs: dict, manifest: dict) -> str:
     fit_ = outputs["fit"]
     lines = [
-        "# Difficulty-aware prediction on varied synthetic data — v1",
+        f"# Difficulty-aware prediction on varied synthetic data — {VERSION}",
         "",
         "Protocol fixed before measurement: "
         "[difficulty_protocol.md](../../difficulty_protocol.md). "
         f"Measured at commit {manifest['source_commit'][:7]}"
         f"{' (dirty tree)' if manifest['source_dirty'] else ''}. Simulator output "
         "(varied-sim-v1), public, not blind. The simulator uses catalog difficulty directly.",
+        "",
+        "This run replaces [phase7-difficulty-v1](../phase7-difficulty-v1/report.md), whose "
+        "floating-point output did not reproduce across platforms. The method is unchanged; exp "
+        "and log are now computed in decimal arithmetic (protocol amendment 1).",
         "",
         f"Logistic models fitted on {fit_['training_rows']} training responses with L2 penalty "
         f"{fit_['penalty']} (concept intercepts unpenalised). Non-intercept weights:",

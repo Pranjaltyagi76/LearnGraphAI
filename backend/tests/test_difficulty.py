@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 
 from app.release import load_release
-from experiments.logistic import fit, predict, sigmoid, solve
+from experiments.logistic import exp, fit, predict, sigmoid, solve
+from experiments.logistic import log as portable_log
 from scripts.evaluate_difficulty import (
     EXTRAS,
     PENALTY,
@@ -101,3 +102,10 @@ def test_better_requires_beating_every_comparator():
         "roc_auc": True,
         "pr_auc": None,
     }
+
+
+def test_portable_exp_and_log_are_correctly_rounded():
+    # Values chosen to be platform-independent: Python's float repr of the exact results.
+    assert exp(0.0) == 1.0 and portable_log(1.0) == 0.0
+    assert exp(1.0) == 2.718281828459045 and portable_log(2.0) == 0.6931471805599453
+    assert exp(-745.0) > 0 and portable_log(1e-300) == -690.7755278982137

@@ -59,3 +59,11 @@ All three are logistic regressions, P(correct) = σ(w · x):
 
 - Model code: `backend/experiments/logistic.py`; driver: `backend/scripts/evaluate_difficulty.py`. Neither is imported by the API, both sit outside every folder the archived audits fingerprint, and `experiments/` is excluded from the API deployment. No dependency is added.
 - Output: a new folder `evaluation/results/phase7-difficulty-v1/` with a manifest of source, input and output hashes, written once from a clean tree and never overwritten. A `--check` mode reproduces it byte for byte, and CI runs it.
+
+## Amendment 1 — 24 December 2026, after v1 and before v2
+
+**Defect.** Run [`phase7-difficulty-v1`](results/phase7-difficulty-v1/report.md) was measured once on Windows from clean commit `29e689f`, and it reproduces byte for byte there. It did not reproduce on Linux CI. Python's `math.exp` and `math.log` call the platform's maths library, which is not correctly rounded everywhere. On the logits of v1's own test predictions, Windows differed from the correctly rounded `exp` for 6 of 1,591 arguments, and from the correctly rounded `log` for 4. Newton's method carries such last-bit differences into the stored weights and per-row probabilities, so the archived bytes are platform-dependent.
+
+**Change.** The method, features, data, penalty, stopping rule, decision rules and sensitivity are unchanged. Only `exp` (inside the sigmoid) and `log` (the other-concept feature) are now computed in Python's `decimal` arithmetic at 40 significant digits and rounded to the nearest float. Decimal arithmetic is specified exactly, so the result is the same on every platform. Aggregate metrics still come from `evaluation.metrics`, unchanged.
+
+**Record.** v1 stays archived, unedited, as measured; because the model code changed, its `--check` no longer applies, and CI checks v2 instead. v2 is written once to `evaluation/results/phase7-difficulty-v2/` from a clean commit. This scores the test split a second time with an identical method; no setting is changed, and any difference from v1 is reported.
