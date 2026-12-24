@@ -1,0 +1,109 @@
+{
+  "report": "evaluation/results/phase7-bkt-v1/report.md",
+  "protocol": "evaluation/bkt_protocol.md",
+  "manifest": "evaluation/results/phase7-bkt-v1/manifest.json",
+  "manifest_sha256": "4d6ce0e13e4514c479a2cbd000ed580e202884e45dc0acc778e9b70b8e65edf4",
+  "test_sha256": "6a8dc42cbbd1b180e45772a25d84123c28eb77d13373a620ed4058de2293e815",
+  "source_commit": "a30ed1e3fe2f42dbd4e45f0171d8e77aa1645cf9",
+  "measured_at": "2026-12-22T14:42:38.693Z",
+  "release_hash": "986e6a63148c592b1e0d8403194c96b21ed2090c14f096fe0aee1c47c006cee9",
+  "model": "Shared four-parameter BKT, no forgetting (evaluation/bkt_protocol.md)",
+  "fitted": {
+    "p_guess": 0.3,
+    "p_init": 0.95,
+    "p_learn": 0.5,
+    "p_slip": 0.25
+  },
+  "grid_points": 10241,
+  "at_grid_edge": [
+    "p_guess",
+    "p_init",
+    "p_learn"
+  ],
+  "training_sequences": 12,
+  "training_responses": 48,
+  "training_patterns": [
+    "1011"
+  ],
+  "training_log_likelihood": -27.26001588431189,
+  "test": {
+    "bkt": {
+      "brier": 0.11336162398976295,
+      "eligible_predictions": 659,
+      "excluded_events": 6,
+      "log_loss": 0.39960892591458225,
+      "negative_outcomes": 67,
+      "positive_outcomes": 592,
+      "pr_auc": 0.9850683686844446,
+      "roc_auc": 0.9281842476805163
+    },
+    "concept_smoothed": {
+      "brier": 0.17566983413946707,
+      "eligible_predictions": 659,
+      "excluded_events": 6,
+      "log_loss": 0.5404541670659814,
+      "negative_outcomes": 67,
+      "positive_outcomes": 592,
+      "pr_auc": 0.9847529615006207,
+      "roc_auc": 0.926242940701896
+    },
+    "global_rate": {
+      "brier": 0.1194094512934247,
+      "eligible_predictions": 659,
+      "excluded_events": 6,
+      "log_loss": 0.4151771819467648,
+      "negative_outcomes": 67,
+      "positive_outcomes": 592,
+      "pr_auc": 0.8983308042488619,
+      "roc_auc": 0.5
+    }
+  },
+  "development": {
+    "bkt": {
+      "brier": 0.37706375400301484,
+      "eligible_predictions": 36,
+      "excluded_events": 0,
+      "log_loss": 0.9714225001905729,
+      "negative_outcomes": 24,
+      "positive_outcomes": 12,
+      "pr_auc": 0.3333333333333333,
+      "roc_auc": 0
+    },
+    "concept_smoothed": {
+      "brier": 0.28481481481481485,
+      "eligible_predictions": 36,
+      "excluded_events": 0,
+      "log_loss": 0.7675283643313486,
+      "negative_outcomes": 24,
+      "positive_outcomes": 12,
+      "pr_auc": 0.3333333333333333,
+      "roc_auc": 0
+    },
+    "global_rate": {
+      "brier": 0.38017751479289935,
+      "eligible_predictions": 36,
+      "excluded_events": 0,
+      "log_loss": 0.979343445595793,
+      "negative_outcomes": 24,
+      "positive_outcomes": 12,
+      "pr_auc": 0.3333333333333333,
+      "roc_auc": 0.5
+    }
+  },
+  "sensitivity": {
+    "brier": {
+      "max": 0.1379273219359299,
+      "min": 0.07950227134500987
+    },
+    "description": "Test metrics across every grid point within 1.0 nat of the best training log-likelihood. Descriptive only.",
+    "log_loss": {
+      "max": 0.45947331376920725,
+      "min": 0.31519196405511435
+    },
+    "points": 397,
+    "roc_auc": {
+      "max": 0.9281842476805163,
+      "min": 0.7172877168212989
+    }
+  }
+}
