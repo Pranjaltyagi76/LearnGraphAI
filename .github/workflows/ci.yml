@@ -52,6 +52,7 @@ jobs:
       - run: uv run --frozen python -m scripts.freeze_full_audit
       - run: uv run --frozen python -m scripts.evaluate_full --check ../evaluation/results/maintenance-2026-12-full-v1
       - run: uv run --frozen python -m scripts.evaluate_bkt --check ../evaluation/results/phase7-bkt-v1
+      - run: uv run --frozen python -m scripts.freeze_varied_data
 
   frontend:
     runs-on: ubuntu-latest

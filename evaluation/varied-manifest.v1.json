@@ -1,0 +1,38 @@
+{
+ "descriptive": {
+  "splits": {
+   "development": {
+    "correct": 606,
+    "learners": 30,
+    "responses": 861
+   },
+   "test": {
+    "correct": 1043,
+    "learners": 60,
+    "responses": 1667
+   },
+   "train": {
+    "correct": 1505,
+    "learners": 80,
+    "responses": 2242
+   }
+  },
+  "train_concept_sequences": 558,
+  "train_distinct_outcome_patterns": 98
+ },
+ "fixes_after_generation": [],
+ "model_outputs": "None; no prediction model has been run on this data.",
+ "protocol_sha256_lf": "8fd44132a8ccffd199bfbe80963e551b65a014cb6fb40ef34ce43f04b1c7945f",
+ "release_id": "learngraph-full-v1",
+ "release_manifest_sha256": "7d149a10c8187edccbb07f4c1a3beebec6b9aba5e1fe3e272f459685cf3bcd7b",
+ "scenario_version": "varied-scenarios-v1",
+ "scenarios_sha256": "2c00ea686a52af1937321c0169e400e1bb7ce70312096cfc691bb0602db1db9e",
+ "seed": 20261224,
+ "simulator": "varied-sim-v1",
+ "split_counts": {
+  "development": 30,
+  "test": 60,
+  "train": 80
+ },
+ "truth_sha256": "2a12dda3a82c582dbcb7c7a6b3bca9b24497336ec7ba5b42de54ce98600126d9"
+}
