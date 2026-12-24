@@ -1,0 +1,256 @@
+{
+  "global_rate": 0.6709706144256455,
+  "grid": {
+    "p_guess": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "p_init": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "p_learn": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "p_slip": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ]
+  },
+  "grid_points": 10241,
+  "min_concept_sequences": 10,
+  "per_concept": {
+    "base_cases": {
+      "at_grid_edge": [
+        "p_guess"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.55,
+        "p_learn": 0.1,
+        "p_slip": 0.1
+      },
+      "responses": 341,
+      "sequences": 80,
+      "training_log_likelihood": -195.75838495185116,
+      "uses_shared_fit": false
+    },
+    "call_stack": {
+      "at_grid_edge": [
+        "p_guess",
+        "p_learn"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.7,
+        "p_learn": 0.0,
+        "p_slip": 0.2
+      },
+      "responses": 334,
+      "sequences": 80,
+      "training_log_likelihood": -205.1530481658082,
+      "uses_shared_fit": false
+    },
+    "dp_base_cases": {
+      "at_grid_edge": [
+        "p_guess"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.45,
+        "p_learn": 0.05,
+        "p_slip": 0.1
+      },
+      "responses": 86,
+      "sequences": 22,
+      "training_log_likelihood": -51.287688708906714,
+      "uses_shared_fit": false
+    },
+    "function_calls": {
+      "at_grid_edge": [
+        "p_guess",
+        "p_init",
+        "p_learn"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.95,
+        "p_learn": 0.0,
+        "p_slip": 0.25
+      },
+      "responses": 313,
+      "sequences": 80,
+      "training_log_likelihood": -179.52771107445383,
+      "uses_shared_fit": false
+    },
+    "memoization": {
+      "at_grid_edge": [
+        "p_guess",
+        "p_slip"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.35,
+        "p_learn": 0.1,
+        "p_slip": 0.0
+      },
+      "responses": 47,
+      "sequences": 10,
+      "training_log_likelihood": -27.76497267704748,
+      "uses_shared_fit": false
+    },
+    "overlapping_subproblems": {
+      "at_grid_edge": [
+        "p_guess",
+        "p_learn"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.65,
+        "p_learn": 0.0,
+        "p_slip": 0.1
+      },
+      "responses": 206,
+      "sequences": 52,
+      "training_log_likelihood": -109.9956787223097,
+      "uses_shared_fit": false
+    },
+    "recurrence_relations": {
+      "at_grid_edge": [
+        "p_learn"
+      ],
+      "fitted": {
+        "p_guess": 0.2,
+        "p_init": 0.75,
+        "p_learn": 0.0,
+        "p_slip": 0.2
+      },
+      "responses": 130,
+      "sequences": 34,
+      "training_log_likelihood": -75.15254115905759,
+      "uses_shared_fit": false
+    },
+    "recursive_progress": {
+      "at_grid_edge": [
+        "p_learn"
+      ],
+      "fitted": {
+        "p_guess": 0.25,
+        "p_init": 0.65,
+        "p_learn": 0.0,
+        "p_slip": 0.15
+      },
+      "responses": 294,
+      "sequences": 74,
+      "training_log_likelihood": -174.75888740300272,
+      "uses_shared_fit": false
+    },
+    "recursive_tracing": {
+      "at_grid_edge": [
+        "p_guess"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.65,
+        "p_learn": 0.05,
+        "p_slip": 0.2
+      },
+      "responses": 259,
+      "sequences": 64,
+      "training_log_likelihood": -159.50119781073158,
+      "uses_shared_fit": false
+    },
+    "state_definition": {
+      "at_grid_edge": [
+        "p_guess",
+        "p_learn"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.85,
+        "p_learn": 0.0,
+        "p_slip": 0.15
+      },
+      "responses": 167,
+      "sequences": 43,
+      "training_log_likelihood": -85.63093477208389,
+      "uses_shared_fit": false
+    },
+    "state_transitions": {
+      "at_grid_edge": [
+        "p_guess",
+        "p_learn",
+        "p_slip"
+      ],
+      "fitted": {
+        "p_guess": 0.3,
+        "p_init": 0.65,
+        "p_learn": 0.5,
+        "p_slip": 0.3
+      },
+      "responses": 41,
+      "sequences": 14,
+      "training_log_likelihood": -26.821902715796487,
+      "uses_shared_fit": false
+    },
+    "tabulation": {
+      "sequences": 5,
+      "uses_shared_fit": true
+    }
+  },
+  "protocol": "evaluation/bkt_varied_protocol.md",
+  "shared": {
+    "at_grid_edge": [
+      "p_guess",
+      "p_learn"
+    ],
+    "fitted": {
+      "p_guess": 0.3,
+      "p_init": 0.65,
+      "p_learn": 0.0,
+      "p_slip": 0.15
+    },
+    "near_optimal_nats": 1.0,
+    "near_optimal_points": 3,
+    "training_log_likelihood": -1323.272868185729
+  },
+  "training_responses": 2242,
+  "training_sequences": 558
+}
