@@ -36,7 +36,7 @@ No registration or personal information is needed. Pending and accepted events s
 | Recovery | Pending snapshots, manual retry, refresh/reset, tab conflict checks, explicit session-only mode, API-independent examples. |
 | Hosting | Two Vercel Hobby projects and Supabase Free; included subdomains, no paid fallback or keepalive. |
 | Verification | Backend/isolated SQL/browser CI, bounded public checks, actual quota/outage recovery and compatible rollback. |
-| Deferred | Human content validation, real students, accounts, imports, real mentors, production BKT, DKT/EdNet, hosted training and LLM wording. An offline BKT comparison exists as research only. |
+| Deferred | Human content validation, real students, accounts, imports, real mentors, production BKT, DKT/EdNet, hosted training and LLM wording. An offline BKT comparison and a [varied synthetic data set](evaluation/varied_data_protocol.md) for future prediction experiments exist as research only. |
 
 ## Architecture
 

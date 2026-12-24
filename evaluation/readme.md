@@ -33,3 +33,12 @@ Recommendation `prerequisite_checks` counts returned plans; `prerequisite_validi
 [phase3-regression-v1](results/phase3-regression-v1/manifest.json) records the new API modules at source commit 21bc61d99f0932ec3807e2c0a8e42788c06d3d64. Its source hashes match the committed implementation; pending frontend/generated-test files made the delivery tree dirty at measurement. The baseline policy and all metrics reproduce unchanged. It is another exposed regression replay, not a new independent trial. Strict checks for archived Phase 2 runs require their original pinned implementation; use the Phase 3 command above on current source.
 
 The compatible measured summary is now exposed by the live evaluation route, bound inside the immutable analysis package. [Hosted proof](../context/evidence/phase3_release.json) and [actual public learning loop](../context/evidence/phase3_live.json) establish API/browser integration separately from quality metrics. Real student outcomes, learning benefit, the remaining sixty questions and later release-audit work are not claimed.
+
+## Varied synthetic response data v1 (research input)
+
+[varied_data_protocol.md](varied_data_protocol.md) was committed before any data existed. It fixes simulator `varied-sim-v1`: per-learner ability and learning rate, a 30% persistent gap, prerequisite drag over the real graph, catalog difficulty, guessing and slipping. The data exists because every training learner in `full-scenarios-v1` gives the same pattern, which is too little variety for response-prediction experiments.
+
+[varied-scenarios.v1.json](varied-scenarios.v1.json) holds event sequences only for 80 training, 30 development and 60 test learners: 2,242 / 861 / 1,667 responses, with 558 training concept sequences and 98 distinct outcome patterns. [varied-truth.v1.json](varied-truth.v1.json) holds the simulator's hidden parameters and true probabilities as an oracle reference, never a model input. [varied-manifest.v1.json](varied-manifest.v1.json) records the seed, hashes and descriptive counts.
+
+No model has been run on it. It is simulator output, not student data: results on it describe fit to this simulator, and models that resemble it are favoured. From `backend/`, `uv run --frozen python -m scripts.freeze_varied_data` regenerates every file and requires identical bytes, and CI runs it. Each experiment on this data needs its own protocol committed before measuring.
+
